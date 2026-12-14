@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#6366f1">
+    <title>حكاياتي - قصص تفاعلية للأطفال</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+/* ============================================================
+   ============ المتغيرات ============
+   ============================================================ */
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary: #f59e0b;
+    --accent: #ec4899;
+    --success: #10b981;
+    --danger: #ef4444;
+    --dark: #1e293b;
+    --gray: #64748b;
+    --light: #f8fafc;
+    --white: #ffffff;
+    --sidebar-width: 280px;
+    --navbar-height: 70px;
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.15);
+    --shadow-xl: 0 20px 50px rgba(0,0,0,0.2);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+body.dark-mode {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* ============================================================
+   ============ Navbar ============
+   ============================================================ */
+.navbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: var(--navbar-height);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-md);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    transition: var(--transition);
+}
+
+body.dark-mode .navbar {
+    background: rgba(30, 27, 75, 0.95);
+    color: var(--white);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--primary);
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.navbar-brand .logo-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.4rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.navbar-center {
+    flex: 1;
+    max-width: 500px;
+    margin: 0 30px;
+    position: relative;
+}
+
+.search-box {
+    width: 100%;
+    padding: 12px 45px 12px 20px;
+    border: 2px solid #e2e8f0;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-family: 'Tajawal', sans-serif;
+    transition: var(--transition);
+    background: var(--light);
+    color: var(--dark);
+}
+
+body.dark-mode .search-box {
+    background: #334155;
+    border-color: #475569;
+    color: white;
+}
+
+.search-box:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.search-icon {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray);
+    pointer-events: none;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: none;
+    background: var(--light);
+    color: var(--dark);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: var(--transition);
+    position: relative;
+}
+
+body.dark-mode .icon-btn {
+    background: #334155;
+    color: white;
+}
+
+.icon-btn:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.icon-btn .badge {
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    background: var(--danger);
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-weight: 700;
+    min-width: 20px;
+    text-align: center;
+}
+
+.stars-counter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+    font-size: 0.95rem;
+}
+
+.stars-counter i {
+    animation: starPulse 2s infinite;
+}
+
+@keyframes starPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.menu-toggle {
+    display: none;
+}
+
+/* ============================================================
+   ============ Sidebar ============
+   ============================================================ */
+.sidebar {
+    position: fixed;
+    top: var(--navbar-height);
+    right: 0;
+    width: var(--sidebar-width);
+    height: calc(100vh - var(--navbar-height));
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border-left: 1px solid #e2e8f0;
+    padding: 24px 0;
+    overflow-y: auto;
+    transition: var(--transition);
+    z-index: 999;
+}
+
+body.dark-mode .sidebar {
+    background: rgba(30, 27, 75, 0.98);
+    border-left-color: #334155;
+    color: var(--white);
+}
+
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+.sidebar-section { padding: 0 20px; margin-bottom: 28px; }
+
+.sidebar-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    padding-right: 8px;
+}
+
+.sidebar-menu { list-style: none; }
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-bottom: 4px;
+    font-weight: 500;
+    color: var(--dark);
+    user-select: none;
+}
+
+body.dark-mode .sidebar-item { color: var(--white); }
+
+.sidebar-item:hover {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--primary);
+    transform: translateX(-4px);
+}
+
+.sidebar-item.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+.sidebar-item i { width: 22px; text-align: center; font-size: 1.1rem; }
+
+.sidebar-item .count {
+    margin-right: auto;
+    background: rgba(0,0,0,0.08);
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.sidebar-item.active .count { background: rgba(255,255,255,0.25); }
+
+.sidebar-stats {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    padding: 16px;
+    border-radius: 12px;
+    margin: 0 20px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 0.9rem;
+    color: #92400e;
+    font-weight: 600;
+}
+
+.stat-item i { margin-left: 6px; }
+
+/* ============================================================
+   ============ Main Content ============
+   ============================================================ */
+.main-content {
+    margin-top: var(--navbar-height);
+    margin-right: var(--sidebar-width);
+    padding: 30px;
+    min-height: calc(100vh - var(--navbar-height));
+    transition: var(--transition);
+}
+
+.hero {
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 40px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    position: relative;
+}
+
+.hero::before {
+    content: '🚗';
+    position: absolute;
+    font-size: 15rem;
+    left: -40px;
+    bottom: -60px;
+    opacity: 0.08;
+    transform: rotate(-15deg);
+}
+
+.hero-content { position: relative; z-index: 1; }
+
+.hero-content h1 {
+    font-size: 2.3rem;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+.hero-content h1 span {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-content p {
+    font-size: 1.15rem;
+    color: var(--gray);
+    margin-bottom: 24px;
+    max-width: 500px;
+}
+
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-illustration { font-size: 8rem; animation: float 4s ease-in-out infinite; position: relative; z-index: 1; }
+
+.btn {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Tajawal', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
+}
+
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6); }
+
+.btn-secondary {
+    background: var(--light);
+    color: var(--dark);
+    border: 2px solid #e2e8f0;
+}
+
+body.dark-mode .btn-secondary { background: #334155; color: white; border-color: #475569; }
+.btn-secondary:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-3px); }
+
+.btn-sm { padding: 8px 16px; font-size: 0.85rem; }
+
+.filter-tabs { display: flex; gap: 10px; margin-bottom: 24px; overflow-x: auto; padding-bottom: 8px; }
+.filter-tabs::-webkit-scrollbar { height: 4px; }
+.filter-tabs::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.4); border-radius: 10px; }
+
+.filter-tab {
+    padding: 10px 20px;
+    border: none;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    transition: var(--transition);
+    backdrop-filter: blur(10px);
+}
+
+.filter-tab:hover { background: rgba(255,255,255,0.35); }
+.filter-tab.active { background: white; color: var(--primary); box-shadow: var(--shadow-md); }
+
+.stories-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.stories-header h2 { font-size: 1.5rem; font-weight: 800; }
+.view-options { display: flex; gap: 8px; }
+
+.view-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+    backdrop-filter: blur(10px);
+}
+
+.view-btn.active { background: white; color: var(--primary); }
+
+.stories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.stories-grid.list-view { grid-template-columns: 1fr; }
+
+.story-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+body.dark-mode .story-card { background: #1e293b; color: white; }
+.stories-grid.list-view .story-card { flex-direction: row; align-items: center; }
+.story-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-xl); }
+.story-card.completed { border: 3px solid #10b981; }
+
+.story-cover {
+    font-size: 5rem;
+    text-align: center;
+    padding: 0;
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+}
+
+.stories-grid.list-view .story-cover { font-size: 3rem; padding: 0; min-width: 150px; height: 150px; }
+
+.story-card:nth-child(5n+1) .story-cover { background: linear-gradient(135deg, #a8e6cf, #56ab2f); }
+.story-card:nth-child(5n+2) .story-cover { background: linear-gradient(135deg, #ffb6c1, #ff6b9d); }
+.story-card:nth-child(5n+3) .story-cover { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); }
+.story-card:nth-child(5n+4) .story-cover { background: linear-gradient(135deg, #ffd89b, #ff9a56); }
+.story-card:nth-child(5n) .story-cover { background: linear-gradient(135deg, #d4a5ff, #9575cd); }
+
+.story-illustration { position: absolute; inset: 0; opacity: 0.9; overflow: hidden; }
+.story-illustration svg { width: 100%; height: 100%; }
+
+.story-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255,255,255,0.95);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+    z-index: 3;
+}
+
+.story-fav {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.95);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    color: var(--gray);
+    z-index: 3;
+}
+
+.story-fav:hover { transform: scale(1.15); }
+.story-fav.active { color: var(--accent); }
+.story-fav.active i { animation: heartBeat 0.5s; }
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+}
+
+.story-completed-badge {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.5);
+    z-index: 3;
+}
+
+.story-info { padding: 20px; flex: 1; }
+
+.story-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+body.dark-mode .story-title { color: white; }
+
+.story-desc {
+    color: var(--gray);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.story-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--gray); }
+
+.story-tag {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--primary);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.story-age {
+    background: rgba(245, 158, 11, 0.15);
+    color: #d97706;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.75rem;
+}
+
+/* ============================================================
+   ============ Modal ============
+   ============================================================ */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.modal.active { display: flex; opacity: 1; }
+
+.modal-content {
+    background: #fffbf5;
+    border-radius: 28px;
+    max-width: 800px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 45px;
+    animation: modalIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body.dark-mode .modal-content { background: #1e293b; color: white; }
+
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(0.8) translateY(50px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: var(--danger);
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover { transform: rotate(90deg) scale(1.1); background: #dc2626; }
+
+.modal-illustration {
+    width: calc(100% + 90px);
+    margin: -45px -45px 20px;
+    overflow: hidden;
+    border-radius: 28px 28px 0 0;
+}
+
+.modal-illustration svg { display: block; width: 100%; height: auto; max-height: 220px; }
+.modal-emoji { font-size: 6rem; text-align: center; margin-bottom: 16px; animation: float 3s ease-in-out infinite; }
+
+.modal-title {
+    font-size: 2.2rem;
+    font-weight: 900;
+    text-align: center;
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+body.dark-mode .modal-title { color: white; }
+.modal-meta { display: flex; justify-content: center; gap: 12px; margin-bottom: 30px; flex-wrap: wrap; }
+
+.story-text {
+    font-size: 1.15rem;
+    line-height: 2;
+    color: #374151;
+    text-align: justify;
+    padding: 24px;
+    background: white;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    border-right: 5px solid var(--secondary);
+    box-shadow: var(--shadow-sm);
+}
+
+body.dark-mode .story-text { background: #0f172a; color: #e2e8f0; }
+.story-text p { margin-bottom: 16px; }
+.story-text p:last-child { margin-bottom: 0; }
+
+.modal-controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+
+.speed-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    padding: 8px 16px;
+    border-radius: 50px;
+    box-shadow: var(--shadow-sm);
+}
+
+body.dark-mode .speed-control { background: #334155; color: white; }
+.speed-control label { font-size: 0.85rem; font-weight: 600; color: var(--gray); }
+.speed-control select { border: none; background: transparent; font-family: 'Tajawal', sans-serif; font-weight: 700; color: var(--primary); cursor: pointer; outline: none; }
+
+.btn-speak { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4); }
+.btn-speak.speaking { background: linear-gradient(135deg, var(--danger), #dc2626); animation: pulse 1.5s infinite; }
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.btn-quiz {
+    width: 100%;
+    margin-top: 15px;
+    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    color: white;
+    font-size: 1.1rem;
+    padding: 16px;
+    box-shadow: 0 5px 20px rgba(236, 72, 153, 0.4);
+}
+
+.btn-quiz:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(236, 72, 153, 0.6); }
+
+/* ============================================================
+   ============ Quiz ============
+   ============================================================ */
+.quiz-content { max-width: 650px; }
+.quiz-header { margin-bottom: 30px; padding-top: 15px; }
+
+.quiz-progress {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.quiz-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1, #ec4899);
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 10px;
+}
+
+.quiz-counter { text-align: center; color: var(--gray); font-weight: 600; font-size: 0.9rem; }
+.quiz-question-icon { font-size: 4rem; text-align: center; margin-bottom: 15px; animation: float 3s ease-in-out infinite; }
+
+.quiz-question-text {
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-align: center;
+    color: var(--dark);
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+body.dark-mode .quiz-question-text { color: white; }
+.quiz-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+
+.quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 20px;
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.05rem;
+    text-align: right;
+    color: var(--dark);
+}
+
+body.dark-mode .quiz-option { background: #334155; border-color: #475569; color: white; }
+.quiz-option:hover:not(:disabled) { border-color: #6366f1; transform: translateX(-5px); box-shadow: 0 5px 20px rgba(99, 102, 241, 0.2); }
+.quiz-option:disabled { cursor: not-allowed; }
+
+.option-letter {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: white;
+    border-radius: 50%;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.option-text { flex: 1; font-weight: 600; }
+
+.quiz-option.correct { background: linear-gradient(135deg, #d1fae5, #a7f3d0); border-color: #10b981; color: #065f46; animation: correctPulse 0.5s; }
+.quiz-option.correct .option-letter { background: #10b981; }
+.quiz-option.wrong { background: linear-gradient(135deg, #fee2e2, #fecaca); border-color: #ef4444; color: #991b1b; animation: shake 0.5s; }
+.quiz-option.wrong .option-letter { background: #ef4444; }
+
+@keyframes correctPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+.quiz-feedback { display: none; padding: 20px; border-radius: 16px; margin-top: 20px; animation: modalIn 0.3s; }
+.quiz-feedback.show { display: flex; gap: 15px; align-items: flex-start; }
+.quiz-feedback.correct { background: linear-gradient(135deg, #d1fae5, #a7f3d0); border: 2px solid #10b981; }
+.quiz-feedback.wrong { background: linear-gradient(135deg, #fee2e2, #fecaca); border: 2px solid #ef4444; }
+.feedback-icon { font-size: 2rem; }
+.feedback-text { flex: 1; }
+.feedback-text strong { display: block; font-size: 1.1rem; margin-bottom: 5px; color: var(--dark); }
+.feedback-text p { color: #475569; font-size: 0.95rem; line-height: 1.5; }
+
+/* ============================================================
+   ============ Result ============
+   ============================================================ */
+.result-content { text-align: center; max-width: 500px; overflow: hidden; position: relative; }
+.result-emoji { font-size: 6rem; margin-bottom: 10px; animation: float 2s ease-in-out infinite; }
+
+.result-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+}
+
+.result-message { font-size: 1.1rem; color: var(--gray); margin-bottom: 25px; line-height: 1.6; }
+.result-stars { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; }
+.result-stars i { font-size: 3rem; color: #e2e8f0; transition: all 0.5s; }
+
+.result-stars i.earned {
+    color: #fbbf24;
+    animation: starPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: drop-shadow(0 4px 10px rgba(251, 191, 36, 0.6));
+}
+
+@keyframes starPop { 0% { transform: scale(0) rotate(-180deg); } 50% { transform: scale(1.3) rotate(10deg); } 100% { transform: scale(1) rotate(0deg); } }
+
+.result-score { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 1.2rem; color: var(--gray); margin-bottom: 25px; }
+.result-score strong { font-size: 2rem; color: #6366f1; }
+.result-content .btn-primary { width: 100%; padding: 16px; font-size: 1.1rem; }
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: 0;
+    animation: confettiFall 2.5s ease-in;
+    pointer-events: none;
+    border-radius: 2px;
+}
+
+@keyframes confettiFall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(600px) rotate(720deg); opacity: 0; } }
+
+/* ============================================================
+   ============ Badges ============
+   ============================================================ */
+.badges-subtitle { text-align: center; color: var(--gray); margin-bottom: 25px; font-size: 1rem; }
+.badges-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
+
+.badge-card {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 20px 15px;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+body.dark-mode .badge-card { background: #334155; border-color: #475569; }
+.badge-card.earned { background: linear-gradient(135deg, #fef3c7, #fde68a); border-color: #fbbf24; box-shadow: 0 5px 20px rgba(251, 191, 36, 0.3); }
+body.dark-mode .badge-card.earned { background: linear-gradient(135deg, #78350f, #92400e); border-color: #f59e0b; }
+.badge-card.locked { opacity: 0.6; }
+.badge-card:hover { transform: translateY(-5px); }
+.badge-icon { font-size: 3rem; margin-bottom: 10px; line-height: 1; }
+.badge-card.earned .badge-icon { animation: float 3s ease-in-out infinite; }
+
+.badge-name { font-size: 1.1rem; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+body.dark-mode .badge-name { color: white; }
+.badge-desc { font-size: 0.85rem; color: var(--gray); margin-bottom: 12px; line-height: 1.4; }
+.badge-earned { display: inline-block; background: #10b981; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+.badge-locked { display: inline-block; background: #94a3b8; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+
+/* ============================================================
+   ============ Parent Dashboard ============
+   ============================================================ */
+.parent-content { max-width: 900px; }
+.parent-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px; }
+.parent-header h2 { color: var(--dark); font-size: 1.8rem; display: flex; align-items: center; gap: 10px; }
+body.dark-mode .parent-header h2 { color: white; }
+
+.pin-section { text-align: center; padding: 40px 20px; }
+.pin-lock { font-size: 4rem; margin-bottom: 15px; animation: float 3s ease-in-out infinite; }
+.pin-message { font-size: 1.2rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+body.dark-mode .pin-message { color: white; }
+.pin-hint { color: var(--gray); font-size: 0.9rem; margin-bottom: 25px; }
+.pin-inputs { display: flex; justify-content: center; gap: 12px; margin-bottom: 15px; direction: ltr; }
+
+.pin-digit {
+    width: 55px;
+    height: 65px;
+    border: 3px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-align: center;
+    font-family: 'Tajawal', sans-serif;
+    transition: all 0.3s;
+    background: white;
+    color: var(--dark);
+}
+
+body.dark-mode .pin-digit { background: #334155; border-color: #475569; color: white; }
+.pin-digit:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
+.pin-error { color: #ef4444; font-weight: 600; min-height: 20px; }
+
+.parent-dashboard { animation: modalIn 0.5s; }
+.parent-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 30px; }
+
+.parent-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+body.dark-mode .parent-stat-card { background: #334155; border-color: #475569; }
+
+.parent-stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.parent-stat-icon.purple { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+.parent-stat-icon.gold { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+.parent-stat-icon.green { background: linear-gradient(135deg, #10b981, #059669); }
+.parent-stat-icon.pink { background: linear-gradient(135deg, #ec4899, #db2777); }
+
+.parent-stat-info { display: flex; flex-direction: column; gap: 4px; }
+.parent-stat-label { font-size: 0.8rem; color: var(--gray); font-weight: 600; }
+.parent-stat-value { font-size: 1.5rem; font-weight: 800; color: var(--dark); }
+body.dark-mode .parent-stat-value { color: white; }
+
+.parent-section { margin-bottom: 30px; }
+.parent-section h3 { color: var(--dark); font-size: 1.2rem; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+body.dark-mode .parent-section h3 { color: white; }
+
+.weekly-chart {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    height: 220px;
+    border: 1px solid #e2e8f0;
+}
+
+body.dark-mode .weekly-chart { background: #334155; border-color: #475569; }
+.chart-day { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 8px; }
+.chart-bar-container { width: 100%; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+
+.chart-bar {
+    width: 100%;
+    max-width: 40px;
+    background: linear-gradient(180deg, #6366f1, #4f46e5);
+    border-radius: 8px 8px 0 0;
+    transition: height 0.5s;
+    position: relative;
+    min-height: 4px;
+}
+
+.chart-day.today .chart-bar { background: linear-gradient(180deg, #ec4899, #db2777); box-shadow: 0 0 15px rgba(236, 72, 153, 0.5); }
+.chart-value { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700; color: var(--dark); }
+body.dark-mode .chart-value { color: white; }
+.chart-label { font-size: 0.75rem; font-weight: 600; color: var(--gray); white-space: nowrap; }
+
+.parent-favorites, .parent-recent { display: flex; flex-direction: column; gap: 10px; }
+
+.parent-list-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s;
+}
+
+body.dark-mode .parent-list-item { background: #334155; border-color: #475569; }
+.parent-list-item:hover { transform: translateX(-5px); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); }
+.parent-item-emoji { font-size: 2rem; }
+.parent-item-info { display: flex; flex-direction: column; gap: 4px; }
+.parent-item-info strong { color: var(--dark); font-size: 1rem; }
+body.dark-mode .parent-item-info strong { color: white; }
+.parent-item-info span { color: var(--gray); font-size: 0.85rem; }
+.empty-msg { text-align: center; color: var(--gray); padding: 20px; font-style: italic; }
+
+.parent-settings { display: flex; flex-direction: column; gap: 15px; background: white; padding: 20px; border-radius: 16px; border: 1px solid #e2e8f0; }
+body.dark-mode .parent-settings { background: #334155; border-color: #475569; }
+.setting-item { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.setting-item label { font-weight: 600; color: var(--dark); min-width: 150px; }
+body.dark-mode .setting-item label { color: white; }
+
+.setting-input {
+    flex: 1;
+    min-width: 120px;
+    padding: 10px 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    max-width: 150px;
+    background: white;
+    color: var(--dark);
+}
+
+body.dark-mode .setting-input { background: #1e293b; border-color: #475569; color: white; }
+.setting-input:focus { outline: none; border-color: #6366f1; }
+
+/* ============================================================
+   ============ Toast & Overlay ============
+   ============================================================ */
+.empty-state { grid-column: 1 / -1; text-align: center; padding: 80px 20px; color: white; }
+.empty-state i { font-size: 5rem; margin-bottom: 20px; opacity: 0.6; }
+.empty-state h3 { font-size: 1.5rem; margin-bottom: 10px; }
+.empty-state p { opacity: 0.8; }
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--dark);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: var(--shadow-xl);
+    z-index: 3000;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+    max-width: 90vw;
+    text-align: center;
+}
+
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast.success { background: var(--success); }
+.toast.error { background: var(--danger); }
+
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 998; }
+.overlay.active { display: block; }
+
+/* ============================================================
+   ============ Responsive ============
+   ============================================================ */
+@media (max-width: 768px) {
+    .menu-toggle { display: flex; }
+    .sidebar { transform: translateX(100%); box-shadow: var(--shadow-xl); }
+    .sidebar.open { transform: translateX(0); }
+    .main-content { margin-right: 0; padding: 20px; }
+    .navbar-center { display: none; }
+    .stars-counter { padding: 6px 12px; font-size: 0.85rem; }
+    .navbar-actions { gap: 6px; }
+    .icon-btn { width: 40px; height: 40px; font-size: 1rem; }
+    .hero { flex-direction: column; text-align: center; padding: 30px 20px; }
+    .hero-illustration { font-size: 4rem; margin-top: 20px; }
+    .hero-actions { justify-content: center; }
+    .modal-content { padding: 30px 20px; }
+    .modal-title { font-size: 1.6rem; }
+    .story-text { font-size: 1.05rem; }
+    .modal-illustration { margin: -30px -20px 20px; width: calc(100% + 40px); }
+    .stories-grid { grid-template-columns: 1fr; }
+    .stories-grid.list-view .story-card { flex-direction: column; }
+    .stories-grid.list-view .story-cover { min-width: 100%; }
+    .quiz-question-text { font-size: 1.2rem; }
+    .quiz-option { padding: 14px 16px; font-size: 1rem; }
+    .badges-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    .parent-stats-grid { grid-template-columns: 1fr 1fr; }
+    .weekly-chart { height: 180px; padding: 15px 10px; }
+    .chart-label { font-size: 0.65rem; }
+    .pin-digit { width: 45px; height: 55px; font-size: 1.5rem; }
+}
+
+@media (max-width: 480px) {
+    .navbar { padding: 0 12px; }
+    .navbar-brand span { display: none; }
+    .hero-content h1 { font-size: 1.5rem; }
+    .modal-emoji { font-size: 4rem; }
+    .modal-controls { gap: 8px; }
+    .btn { padding: 12px 20px; font-size: 0.9rem; }
+    .parent-stats-grid { grid-template-columns: 1fr; }
+    .result-title { font-size: 2rem; }
+    .result-stars i { font-size: 2.5rem; }
+    .setting-item { flex-direction: column; align-items: stretch; }
+    .setting-item label { min-width: auto; }
+}
+    </style>
+</head>
+<body>
+
+    <!-- ===== Navbar ===== -->
+    <nav class="navbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="القائمة">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <a href="#" class="navbar-brand" id="brandLink">
+            <div class="logo-icon"><i class="fas fa-book-open"></i></div>
+            <span>حكاياتي</span>
+        </a>
+
+        <div class="navbar-center">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-box" placeholder="ابحث عن قصة..." id="searchInput">
+        </div>
+
+        <div class="navbar-actions">
+            <div class="stars-counter" id="starsCounter" title="نجومك">
+                <i class="fas fa-star"></i>
+                <span id="starsCount">0</span>
+            </div>
+            <button class="icon-btn" id="parentBtn" title="لوحة ولي الأمر">
+                <i class="fas fa-user-shield"></i>
+            </button>
+            <button class="icon-btn" id="themeToggle" title="الوضع الليلي">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <button class="icon-btn" id="favShortcut" title="المفضلة">
+                <i class="fas fa-heart"></i>
+                <span class="badge" id="favBadge">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-section">
+            <div class="sidebar-title">الرئيسية</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item active" data-filter="all">
+                    <i class="fas fa-home"></i>
+                    <span>جميع القصص</span>
+                    <span class="count" id="countAll">0</span>
+                </li>
+                <li class="sidebar-item" data-filter="favorites">
+                    <i class="fas fa-heart"></i>
+                    <span>المفضلة</span>
+                    <span class="count" id="countFav">0</span>
+                </li>
+                <li class="sidebar-item" data-filter="recent">
+                    <i class="fas fa-clock"></i>
+                    <span>قرأتها مؤخراً</span>
+                    <span class="count" id="countRecent">0</span>
+                </li>
+                <li class="sidebar-item" data-filter="completed">
+                    <i class="fas fa-check-circle"></i>
+                    <span>مكتملة</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">التصنيفات</div>
+            <ul class="sidebar-menu" id="categoriesMenu"></ul>
+        </div>
+
+        <div class="sidebar-stats">
+            <div class="stat-item">
+                <span><i class="fas fa-star"></i> النجوم</span>
+                <strong id="statStars">0</strong>
+            </div>
+            <div class="stat-item">
+                <span><i class="fas fa-check-circle"></i> قصص مكتملة</span>
+                <strong id="statCompleted">0</strong>
+            </div>
+            <div class="stat-item">
+                <span><i class="fas fa-trophy"></i> الشارات</span>
+                <strong id="statBadges">0</strong>
+            </div>
+        </div>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ===== Main Content ===== -->
+    <main class="main-content">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>مرحباً بك في <span>عالم الحكايات</span> السحري</h1>
+                <p>قصص عربية تفاعلية مع أسئلة ممتعة للأطفال 🎈</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" id="randomBtn">
+                        <i class="fas fa-dice"></i> قصة عشوائية
+                    </button>
+                    <button class="btn btn-secondary" id="badgesBtn">
+                        <i class="fas fa-trophy"></i> شاراتي
+                    </button>
+                </div>
+            </div>
+            <div class="hero-illustration">📖✨🚗</div>
+        </section>
+
+        <div class="filter-tabs" id="filterTabs">
+            <button class="filter-tab active" data-filter="all">الكل</button>
+            <button class="filter-tab" data-filter="favorites">المفضلة ❤️</button>
+            <button class="filter-tab" data-filter="recent">قرأتها مؤخراً</button>
+            <button class="filter-tab" data-filter="completed">مكتملة ✓</button>
+        </div>
+
+        <div class="stories-header">
+            <h2 id="sectionTitle">جميع القصص</h2>
+            <div class="view-options">
+                <button class="view-btn active" data-view="grid"><i class="fas fa-th-large"></i></button>
+                <button class="view-btn" data-view="list"><i class="fas fa-list"></i></button>
+            </div>
+        </div>
+
+        <div class="stories-grid" id="storiesGrid"></div>
+    </main>
+
+    <!-- ===== Story Modal ===== -->
+    <div class="modal" id="storyModal">
+        <div class="modal-content">
+            <button class="modal-close" type="button" id="closeModalBtn"><i class="fas fa-times"></i></button>
+            <div class="modal-illustration" id="modalIllustration"></div>
+            <div class="modal-emoji" id="modalEmoji" style="display:none;"></div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <div class="modal-meta" id="modalMeta"></div>
+            <div class="story-text" id="modalText"></div>
+            <div class="modal-controls">
+                <button class="btn btn-speak" id="speakBtn" type="button">
+                    <i class="fas fa-volume-up"></i> اقرأ لي القصة
+                </button>
+                <div class="speed-control">
+                    <label for="speechSpeed">السرعة:</label>
+                    <select id="speechSpeed">
+                        <option value="0.7">بطيء</option>
+                        <option value="0.85" selected>عادي</option>
+                        <option value="1">سريع</option>
+                    </select>
+                </div>
+                <button class="btn btn-secondary" id="favBtn" type="button">
+                    <i class="far fa-heart"></i> المفضلة
+                </button>
+            </div>
+            <button class="btn btn-primary btn-quiz" id="startQuizBtn" type="button">
+                <i class="fas fa-question-circle"></i> ابدأ الأسئلة التفاعلية
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== Quiz Modal ===== -->
+    <div class="modal" id="quizModal">
+        <div class="modal-content quiz-content">
+            <button class="modal-close" type="button" id="closeQuizBtn"><i class="fas fa-times"></i></button>
+            <div class="quiz-header">
+                <div class="quiz-progress"><div class="quiz-progress-bar" id="quizProgressBar"></div></div>
+                <div class="quiz-counter">السؤال <span id="currentQuestion">1</span> من <span id="totalQuestions">3</span></div>
+            </div>
+            <div class="quiz-body" id="quizBody"></div>
+        </div>
+    </div>
+
+    <!-- ===== Quiz Result Modal ===== -->
+    <div class="modal" id="quizResultModal">
+        <div class="modal-content result-content">
+            <div class="result-emoji" id="resultEmoji">🎉</div>
+            <h2 class="result-title" id="resultTitle">أحسنت!</h2>
+            <p class="result-message" id="resultMessage"></p>
+            <div class="result-stars">
+                <i class="fas fa-star" id="resultStar1"></i>
+                <i class="fas fa-star" id="resultStar2"></i>
+                <i class="fas fa-star" id="resultStar3"></i>
+            </div>
+            <div class="result-score">
+                <span>النتيجة:</span> <strong id="resultScore">0</strong> <span>من</span> <strong id="resultTotal">3</strong>
+            </div>
+            <button class="btn btn-primary" id="closeResultBtn" type="button"><i class="fas fa-check"></i> رائع!</button>
+        </div>
+    </div>
+
+    <!-- ===== Badges Modal ===== -->
+    <div class="modal" id="badgesModal">
+        <div class="modal-content">
+            <button class="modal-close" type="button" id="closeBadgesBtn"><i class="fas fa-times"></i></button>
+            <h2 class="modal-title">🏆 شاراتي</h2>
+            <p class="badges-subtitle">اجمع الشارات بقراءة القصص والإجابة على الأسئلة!</p>
+            <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+    </div>
+
+    <!-- ===== Parent Dashboard Modal ===== -->
+    <div class="modal" id="parentModal">
+        <div class="modal-content parent-content">
+            <button class="modal-close" type="button" id="closeParentBtn"><i class="fas fa-times"></i></button>
+            <div class="parent-header">
+                <h2><i class="fas fa-user-shield"></i> لوحة ولي الأمر</h2>
+                <button class="btn btn-secondary btn-sm" id="exportReportBtn" type="button"><i class="fas fa-download"></i> تصدير التقرير</button>
+            </div>
+            
+            <div class="pin-section" id="pinSection">
+                <div class="pin-lock">🔒</div>
+                <p class="pin-message">أدخل الرمز السري للدخول</p>
+                <p class="pin-hint">(الرمز الافتراضي: 1234)</p>
+                <div class="pin-inputs">
+                    <input type="password" maxlength="1" class="pin-digit" data-index="0" inputmode="numeric">
+                    <input type="password" maxlength="1" class="pin-digit" data-index="1" inputmode="numeric">
+                    <input type="password" maxlength="1" class="pin-digit" data-index="2" inputmode="numeric">
+                    <input type="password" maxlength="1" class="pin-digit" data-index="3" inputmode="numeric">
+                </div>
+                <p class="pin-error" id="pinError"></p>
+            </div>
+            
+            <div class="parent-dashboard" id="parentDashboard" style="display:none;">
+                <div class="parent-stats-grid">
+                    <div class="parent-stat-card">
+                        <div class="parent-stat-icon purple"><i class="fas fa-book"></i></div>
+                        <div class="parent-stat-info">
+                            <span class="parent-stat-label">قصص مكتملة</span>
+                            <strong class="parent-stat-value" id="pStatCompleted">0</strong>
+                        </div>
+                    </div>
+                    <div class="parent-stat-card">
+                        <div class="parent-stat-icon gold"><i class="fas fa-star"></i></div>
+                        <div class="parent-stat-info">
+                            <span class="parent-stat-label">مجموع النجوم</span>
+                            <strong class="parent-stat-value" id="pStatStars">0</strong>
+                        </div>
+                    </div>
+                    <div class="parent-stat-card">
+                        <div class="parent-stat-icon green"><i class="fas fa-clock"></i></div>
+                        <div class="parent-stat-info">
+                            <span class="parent-stat-label">وقت القراءة</span>
+                            <strong class="parent-stat-value" id="pStatTime">0د</strong>
+                        </div>
+                    </div>
+                    <div class="parent-stat-card">
+                        <div class="parent-stat-icon pink"><i class="fas fa-percentage"></i></div>
+                        <div class="parent-stat-info">
+                            <span class="parent-stat-label">دقة الإجابات</span>
+                            <strong class="parent-stat-value" id="pStatAccuracy">0%</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="parent-section">
+                    <h3><i class="fas fa-chart-line"></i> النشاط الأسبوعي</h3>
+                    <div class="weekly-chart" id="weeklyChart"></div>
+                </div>
+                
+                <div class="parent-section">
+                    <h3><i class="fas fa-heart"></i> القصص المفضلة</h3>
+                    <div class="parent-favorites" id="parentFavorites"></div>
+                </div>
+                
+                <div class="parent-section">
+                    <h3><i class="fas fa-history"></i> آخر القصص المقروءة</h3>
+                    <div class="parent-recent" id="parentRecent"></div>
+                </div>
+                
+                <div class="parent-section">
+                    <h3><i class="fas fa-cog"></i> الإعدادات</h3>
+                    <div class="parent-settings">
+                        <div class="setting-item">
+                            <label>تغيير الرمز السري:</label>
+                            <input type="password" id="newPin" maxlength="4" placeholder="رمز جديد" class="setting-input" inputmode="numeric">
+                            <button class="btn btn-secondary btn-sm" id="changePinBtn" type="button">تغيير</button>
+                        </div>
+                        <div class="setting-item">
+                            <button class="btn btn-secondary btn-sm" id="resetProgressBtn" type="button">
+                                <i class="fas fa-trash"></i> إعادة تعيين التقدم
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+// ============================================================
+// 1. STORAGE
+// ============================================================
+const Storage = {
+    save(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+    },
+    load(key, defaultValue = null) {
+        try { const item = localStorage.getItem(key); return item ? JSON.parse(item) : defaultValue; } catch (e) { return defaultValue; }
+    }
+};
+
+const STORAGE_KEYS = {
+    FAVORITES: 'hikayat_favorites', RECENT: 'hikayat_recent', THEME: 'hikayat_theme',
+    SPEECH_SPEED: 'hikayat_speed', VIEW_MODE: 'hikayat_view'
+};
+
+// ============================================================
+// 2. DATA (قصص طويلة 2-3 دقائق)
+// ============================================================
+function getIllustration(emoji, color1 = '#6366f1', color2 = '#ec4899') {
+    return `
+        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:200px;">
+            <defs>
+                <linearGradient id="bg-${Math.random().toString(36).substr(2,9)}" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:${color1};stop-opacity:0.3"/>
+                    <stop offset="100%" style="stop-color:${color2};stop-opacity:0.3"/>
+                </linearGradient>
+            </defs>
+            <rect width="400" height="200" fill="url(#bg)"/>
+            <circle cx="50" cy="40" r="15" fill="${color2}" opacity="0.4"/>
+            <circle cx="350" cy="50" r="20" fill="${color1}" opacity="0.4"/>
+            <circle cx="320" cy="160" r="12" fill="${color2}" opacity="0.4"/>
+            <circle cx="80" cy="150" r="18" fill="${color1}" opacity="0.4"/>
+            <text x="200" y="130" font-size="100" text-anchor="middle" dominant-baseline="middle">${emoji}</text>
+        </svg>
+    `;
+}
+
+const STORIES_DATA = [
+    {
+        id: 1, emoji: '🚗', title: 'السيارة الحمراء الصغيرة والمغامرة الكبيرة', desc: 'مغامرة سيارة حمراء صغيرة تتعلم أن الحجم لا يهم', category: 'cars', age: '4', color1: '#ef4444', color2: '#f59e0b',
+        text: `في مدينةٍ صغيرةٍ جميلة، كانت تعيش سيارةٌ حمراء صغيرة اسمها "حمراء". كانت حمراء تعيش في بيتٍ صغيرٍ بجانب البحر، مع عائلتها الكبيرة من السيارات.
+
+كانت حمراء أصغر سيارة في المدينة كلها. كانت عجلاتها صغيرة، ومحركها صغير، وحتى أبوابها صغيرة. ولهذا السبب، كانت السيارات الكبيرة تضحك عليها أحياناً وتقول: "أنتِ صغيرة جداً! لن تستطيعي فعل أي شيء مهم!"
+
+كانت حمراء تحزن عندما تسمع هذا الكلام، لكن أمها كانت تقول لها دائماً: "لا تحزني يا صغيرتي. الحجم الصغير ليس عيباً، بل قد يكون ميزة كبيرة!"
+
+في صباح يومٍ مشمس، كانت حمراء تلعب مع أصدقائها السيارات الصغيرة في الساحة الكبيرة. فجأة، سمعوا صوتاً عالياً يأتي من بعيد: "النجدة! النجدة! ساعدوني!"
+
+كان الصوت صوت طفلٍ صغير اسمه "سامي". كان سامي يلعب في الحديقة القريبة، وسقط في حفرةٍ عميقةٍ لم يستطع الخروج منها.
+
+جاءت كل السيارات الكبيرة مسرعة. جاءت الشاحنة الكبيرة، وسيارة الإسعاف، وسيارة الإطفاء، وسيارة الشرطة. لكن المشكلة كانت أن الحفرة كانت في مكانٍ ضيقٍ جداً، بين شجرتين كبيرتين، ولم تستطع السيارات الكبيرة المرور من هناك!
+
+قالت الشاحنة الكبيرة: "أنا كبيرة جداً! لا أستطيع المرور بين الشجرتين!"
+
+قالت سيارة الإطفاء: "أنا أيضاً كبيرة! لن أستطيع الوصول إلى سامي!"
+
+كان الجميع حزيناً وخائفاً على سامي الصغير. جلس سامي في الحفرة يبكي، وهو يقول: "ساعدوني! أنا خائف!"
+
+في هذه اللحظة، تقدمت حمراء إلى الأمام. نظرت إلى الشجرتين، وقالت: "أنا صغيرة! أستطيع المرور بين الشجرتين!"
+
+قالت السيارة الكبيرة: "أنتِ صغيرة جداً! كيف ستستطيعين إخراج سامي من الحفرة؟"
+
+لم ترد حمراء. بدلاً من ذلك، انطلقت بسرعة، ومرّت بسهولة بين الشجرتين الكبيرتين. وصلت إلى الحفرة، ورأت سامي يبكي في الأسفل.
+
+قالت حمراء بصوتٍ حنون: "لا تخف يا سامي! أنا هنا لمساعدتك!"
+
+فتح سامي باب حمراء، ودخل إلى داخلها. ثم عادت حمراء، ومرّت ببطءٍ وحذر بين الشجرتين، وأخذت سامي بعيداً عن الحفرة.
+
+عندما خرج سامي، احتضنته أمه بقوة، وكانت تبكي من الفرح. قالت: "شكراً لك أيتها السيارة الصغيرة! لقد أنقذتِ ابني!"
+
+صفّقت كل السيارات الكبيرة لحمراء. قالت الشاحنة الكبيرة: "كنا مخطئين! الحجم الصغير ليس عيباً، بل ميزة رائعة!"
+
+في المساء، عندما عادت حمراء إلى بيتها، كانت تشعر بأجمل شعور في العالم. قالت لأمها: "أمي، كنتِ محقة! الحجم الصغير ليس عيباً!"
+
+ابتسمت الأم وقالت: "نعم يا صغيرتي، كل مخلوق خلقه الله بميزة خاصة. المهم أن نستخدم هذه الميزة في مساعدة الآخرين."`,
+        questions: [
+            { q: 'لماذا كانت السيارات الكبيرة تضحك على حمراء؟', options: ['لأنها بطيئة', 'لأنها صغيرة الحجم', 'لأنها لا تغني'], correct: 1, explanation: 'السيارات الكبيرة كانت تضحك لأن حمراء صغيرة الحجم.' },
+            { q: 'من الذي وقع في الحفرة؟', options: ['سيارة كبيرة', 'الطفل سامي', 'قطة صغيرة'], correct: 1, explanation: 'الطفل سامي هو من وقع في الحفرة.' },
+            { q: 'لماذا استطاعت حمراء إنقاذ سامي؟', options: ['لأنها سريعة جداً', 'لأنها صغيرة وتستطيع المرور بين الأشجار', 'لأنها قوية'], correct: 1, explanation: 'حمراء صغيرة، فاستطاعت المرور بين الشجرتين الضيقتين.' }
+        ]
+    },
+    {
+        id: 2, emoji: '🚙', title: 'السيارة الزرقاء ورحلة البحث عن الصديق', desc: 'قصة مؤثرة عن الصداقة الحقيقية والوفاء', category: 'cars', age: '4', color1: '#3b82f6', color2: '#06b6d4',
+        text: `في مدينةٍ كبيرة، كانت تعيش سيارةٌ زرقاء جميلة اسمها "زرقاء". كانت زرقاء قد انتقلت حديثاً إلى مدينةٍ جديدة اسمها "مدينة السيارات السعيدة". كانت المدينة كبيرة جداً، وفيها آلاف السيارات من كل الألوان والأحجام.
+
+في أول يومٍ لها في المدينة الجديدة، شعرت زرقاء بالوحدة. لم تكن تعرف أحداً، ولم يكن لديها أصدقاء. جلست وحدها في زاويةٍ من محطة الوقود، تشاهد السيارات الأخرى تلعب وتضحك وتتحدث مع بعضها.
+
+قالت زرقاء لنفسها: "أتمنى لو كان لدي صديق واحد فقط!"
+
+في اليوم الثاني، قررت زرقاء أن تبحث عن أصدقاء. ذهبت إلى الحديقة الكبيرة، حيث تجتمع السيارات عادة. هناك، رأت سيارةً صفراء صغيرة تجلس وحدها في زاوية، وتبدو حزينة جداً.
+
+اقتربت زرقاء منها وقالت: "مرحباً! أنا زرقاء. ما اسمك؟"
+
+نظرت السيارة الصفراء إليها بعينين دامعتين وقالت: "أنا صفراء. أنا حزينة جداً لأن عجلاتي تعطلت، ولا أستطيع الحركة. كل السيارات الأخرى تركتني لأنني لا أستطيع اللعب معها."
+
+شعرت زرقاء بالحزن على صفراء. قالت: "لا تحزني! سأساعدك. سأذهب إلى الميكانيكي وأحضره لكي يصلح عجلاتك."
+
+انطلقت زرقاء بسرعة إلى ورشة الميكانيكي، الذي كان في الطرف الآخر من المدينة. طرق الباب، وشرحت له مشكلة صفراء. حمل الميكانيكي أدواته، وركب مع زرقاء، وعادا معاً إلى الحديقة.
+
+بعد نصف ساعة، كانت عجلات صفراء قد أُصلحت تماماً. وقفت صفراء، وجربت الحركة، وكانت سعيدة جداً. قالت: "شكراً لك يا زرقاء! أنتِ أفضل صديقة في العالم!"
+
+منذ ذلك اليوم، أصبحت زرقاء وصفراء أفضل صديقتين. كانتا تلعبان معاً كل يوم، وتذهبان معاً إلى المدرسة، وتتشاركان كل شيء. لم تشعر زرقاء بالوحدة مرة أخرى.
+
+في يومٍ من الأيام، مرضت زرقاء مرضاً شديداً. لم تستطع الحركة من فراشها. جاءت صفراء مسرعة، وجلست بجانبها، وقالت: "لا تخافي يا صديقتي، سأبقى معك حتى تُشفى!"
+
+بقيت صفراء بجانب زرقاء ثلاثة أيام كاملة. كانت تحضر لها الطعام، وتقرأ لها القصص، وتغني لها أغاني جميلة. لم تتركها لحظة واحدة.
+
+في اليوم الرابع، شُفيت زرقاء بفضل الله ثم بفضل رعاية صفراء. قالت زرقاء والدموع في عينيها: "شكراً لك يا صفراء! لقد أثبتِ أنك صديقة حقيقية."
+
+ابتسمت صفراء وقالت: "الصداقة الحقيقية تعني أن نكون معاً في الفرح والحزن، في الصحة والمرض. هذا ما تعلمته منك يا زرقاء."`,
+        questions: [
+            { q: 'لماذا كانت زرقاء حزينة في البداية؟', options: ['لأنها مريضة', 'لأنها وحيدة بلا أصدقاء', 'لأنها تعبت'], correct: 1, explanation: 'زرقاء كانت جديدة في المدينة وشعرت بالوحدة.' },
+            { q: 'ما اسم السيارة الصفراء التي صادقتها زرقاء؟', options: ['سريعة', 'صفراء', 'حمراء'], correct: 1, explanation: 'اسمها صفراء لأن لونها أصفر.' },
+            { q: 'ماذا فعلت صفراء عندما مرضت زرقاء؟', options: ['تركتها وحدها', 'بقيت بجانبها واعتنت بها', 'ذهبت للعب'], correct: 1, explanation: 'صفراء بقيت بجانب صديقتها ثلاثة أيام كاملة.' }
+        ]
+    },
+    {
+        id: 3, emoji: '🚕', title: 'سيارة الأجرة الطيبة ورحلة الليلة الممطرة', desc: 'قصة عن العطاء والكرم وحب الخير', category: 'cars', age: '4', color1: '#fbbf24', color2: '#f59e0b',
+        text: `في مدينةٍ كبيرةٍ مزدحمة، كانت تعيش سيارة أجرة صفراء اسمها "تاكسي". كانت تاكسي تعمل في المدينة منذ سنوات طويلة. كانت تعرف كل شوارع المدينة، وكل الأماكن فيها، وكانت دائماً مستعدة لمساعدة الناس.
+
+في ليلةٍ من ليالي الشتاء الباردة، كانت السماء تمطر بغزارة. كان الشارع فارغاً، والناس مختبئين في بيوتهم من المطر. كانت تاكسي عائدة إلى بيتها، عندما رأت شيئاً غريباً في زاوية الشارع.
+
+كان هناك رجلٌ عجوز يجلس على كرسي متحرك، مبلل تماماً بالمطر، ولا يستطيع الحركة. كان يرتجف من البرد، وتبدو على وجهه علامات الحزن والخوف.
+
+توقفت تاكسي بجانبه، وفتحت نافذتها، وقالت: "أهلاً يا عمي! هل تحتاج إلى مساعدة؟"
+
+نظر العجوز إليها بعينين دامعتين وقال: "نعم يا ابنتي. أنا عجوز وحيد، وأريد العودة إلى بيتي. لكن لا أحد يريد أن يأخذني في هذه الليلة الممطرة. الكل مستعجل، وأنا لا أستطيع أن أدفع أجراً كبيراً."
+
+شعرت تاكسي بالحزن على العجوز. قالت: "لا تقلق يا عمي! سأوصلك إلى بيتك مجاناً! اركب معي!"
+
+ساعدت تاكسي العجوز على الركوب، ووضعت كرسيه المتحرك في الخلف. ثم انطلقت في الشوارع الممطرة، متجهة إلى بيت العجوز، الذي كان في الطرف الآخر من المدينة.
+
+أثناء الطريق، تحدث العجوز مع تاكسي. قال: "أنا أعيش وحدي منذ سنوات. زوجتي ماتت، وأولادي يعيشون في بلاد بعيدة. لم أخرج من بيتي منذ شهور، واليوم خرجت لأشتري الدواء، فإذا بالمطر يفاجئني."
+
+سمعت تاكسي كلامه بحزن. قالت: "لا تحزن يا عمي! سأزورك كل أسبوع، وأساعدك في شراء ما تحتاجه!"
+
+وصلوا إلى بيت العجوز. كان بيتاً صغيراً قديماً، لكنه كان نظيفاً ومرتباً. ساعدت تاكسي العجوز على الدخول، وأوصلته إلى سريره. ثم قالت: "سأحضر لك شوربة ساخنة الآن، حتى تشعر بالدفء!"
+
+ذهبت تاكسي إلى المطعم القريب، وأحضرت شوربة ساخنة وخبزاً طازجاً. أعطتها للعجوز، الذي أكلها بشهية، وشكرها من كل قلبه.
+
+في اليوم التالي، عندما استيقظت تاكسي، وجدت هدية أمام بيتها: صندوق صغير فيه شاحن سيارة جديد، ومعه رسالة من العجوز تقول: "شكراً لك يا تاكسي الطيبة. أنتِ أنقذتِ حياتي في تلك الليلة. هذا شاحن صغير لسيارتك، حتى لا تتعبي أبداً. مع حبي، عمك العجوز."`,
+        questions: [
+            { q: 'ماذا كانت تاكسي تفعل عندما رأت العجوز؟', options: ['كانت تلعب', 'كانت عائدة إلى بيتها', 'كانت تأكل'], correct: 1, explanation: 'تاكسي كانت عائدة إلى بيتها في الليلة الممطرة.' },
+            { q: 'لماذا كان العجوز وحيداً؟', options: ['لأنه يحب الوحدة', 'زوجته ماتت وأولاده في بلاد بعيدة', 'لأنه غاضب'], correct: 1, explanation: 'العجوز يعيش وحده لأن زوجته ماتت وأولاده بعيدون.' },
+            { q: 'ماذا فعلت تاكسي بعد أن أوصلت العجوز؟', options: ['نسيته', 'أصبحت تزوره كل أسبوع', 'أخذت منه نقوداً'], correct: 1, explanation: 'تاكسي أصبحت تزور العجوز كل أسبوع لمساعدته.' }
+        ]
+    },
+    {
+        id: 4, emoji: '🚌', title: 'الحافلة المدرسية والأطفال الصغار', desc: 'قصة عن المسؤولية والحب والاهتمام', category: 'cars', age: '4', color1: '#f59e0b', color2: '#eab308',
+        text: `كانت هناك حافلةٌ صفراء كبيرة اسمها "باص". كانت باص الحافلة المدرسية الرسمية في مدينةٍ صغيرةٍ جميلة. كانت تأخذ الأطفال إلى المدرسة كل صباح، وتعيدهم إلى بيوتهم كل مساء.
+
+كانت باص تحب الأطفال كثيراً. كانت تعرف كل طفلٍ باسمه، وتعرف أي بيتٍ يسكن، وتعرف حتى ما يحبه كل طفل من طعام وألعاب. كانت تنادي كل طفلٍ باسمه عندما تصل إلى بيته، وتغنّي معهم في الطريق، وتحكي لهم القصص الجميلة.
+
+في أحد الأيام، كان الجو بارداً جداً، والسماء تمطر بغزارة. كانت باص تتحرك ببطءٍ في الشوارع المبللة، حريصةً على سلامة أطفالها الصغار. وفي منتصف الطريق، سمعت صوتاً صغيراً يأتي من الخلف: "باص! باص! أرجوك توقفي!"
+
+توقفت باص، ونظرت في المرآة، فرأت الطفلة الصغيرة "لينا" تبكي في مقعدها الخلفي. كانت لينا طفلة عمرها أربع سنوات، ذات شعرٍ أسود وعينين كبيرتين. سألتها باص: "ما بك يا لينا؟ لماذا تبكين؟"
+
+قالت لينا وهي تبكي: "لقد نسيت حقيبتي في المدرسة! فيها كتبي ودفاتري، ومعلمتي ستغضب مني! أرجوك ارجعي بي إلى المدرسة!"
+
+فكرت باص قليلاً. كانت المدرسة قد ابتعدت عنها كثيراً، وكانت هناك أطفال آخرون يجب أن توصلهم إلى بيوتهم. لكنها رأت دموع لينا، فقررت أن تساعدها.
+
+قالت باص: "لا تخافي يا لينا! سأوصل بقية الأطفال إلى بيوتهم أولاً، ثم سنذهب معاً إلى المدرسة لنأخذ حقيبتك!"
+
+فرحت لينا، ومسحت دموعها. أوصلت باص جميع الأطفال إلى بيوتهم، وهم يغنون ويضحكون. ثم عادت مع لينا إلى المدرسة.
+
+كانت المدرسة مغلقة، لكن حارس المدرسة كان يعرف باص جيداً. فتح لها البوابة، ودخلت لينا إلى صفها، ووجدت حقيبتها تحت المقعد. عادت مسرعة إلى باص، وهي تحمل حقيبتها بفرح.
+
+قالت لينا: "شكراً لك يا باص! أنت أفضل حافلة في العالم!"
+
+ابتسمت باص وقالت: "لا شكر على واجب يا صغيرتي. أنا مسؤولة عنكم جميعاً، وعليّ أن أهتم بكل طفلٍ من أطفالي."
+
+في طريق العودة إلى بيت لينا، كانت لينا تغني أغنية جميلة، وكانت باص تسمعها بسعادة. عندما وصلتا إلى بيت لينا، وجدت أمها تنتظرها بقلق. عندما رأت لينا، احتضنتها بقوة، وقالت: "أين كنتِ يا حبيبتي؟ كنت قلقة جداً!"
+
+حكت لينا القصة لأمها، التي شكرت باص من كل قلبها. قالت: "شكراً لك يا باص! أنت لست مجرد حافلة، أنت فرد من عائلتنا!"`,
+        questions: [
+            { q: 'ما اسم الحافلة المدرسية؟', options: ['مسعفة', 'باص', 'تاكسي'], correct: 1, explanation: 'اسم الحافلة "باص".' },
+            { q: 'ماذا نسيت لينا في المدرسة؟', options: ['لعبتها', 'حقيبتها', 'معطفها'], correct: 1, explanation: 'لينا نسيت حقيبتها في المدرسة.' },
+            { q: 'ماذا فعلت باص لمساعدة لينا؟', options: ['تركتها تبكي', 'عادت معها إلى المدرسة', 'أخذتها إلى البيت'], correct: 1, explanation: 'باص أوصلت الأطفال ثم عادت مع لينا إلى المدرسة.' }
+        ]
+    },
+    {
+        id: 5, emoji: '🏎️', title: 'سيارة السباق المتكبرة وتعلم التواضع', desc: 'قصة عن التواضع واحترام الآخرين', category: 'cars', age: '4', color1: '#dc2626', color2: '#f97316',
+        text: `في مدينة السباقات الكبيرة، كانت هناك سيارة سباق حمراء لامعة اسمها "سريعة". كانت سريعة أجمل وأسرع سيارة في المدينة كلها. كانت تفوز في كل سباق تشارك فيه، وكانت تعرف ذلك جيداً.
+
+لكن المشكلة أن سريعة كانت متكبرة جداً. كانت تتباهى على كل السيارات الأخرى، وتقول: "أنا الأفضل! أنا الأسرع! لا أحد يستطيع أن يسبقني!" وكانت تسخر من السيارات القديمة، والسيارات الصغيرة، والسيارات البطيئة.
+
+في يومٍ من الأيام، أعلنت المدينة عن سباقٍ كبيرٍ جداً، سيكون الأكبر في تاريخها. ستشارك فيه كل السيارات، من كل الأحجام والألوان. كان الجميع متحمساً جداً لهذا السباق.
+
+قالت سريعة: "سأفوز بهذا السباق بسهولة! أنا أسرع سيارة في المدينة!"
+
+بدأ السباق في صباح يومٍ مشمس. كانت السيارات تصطف في خط البداية، وكانت سريعة في المقدمة، واثقة من الفوز. انطلقت السيارات بسرعة كبيرة، وكانت سريعة في المقدمة كما توقعت.
+
+لكن في منتصف السباق، حدث شيء غير متوقع! تعطل محرك سريعة فجأة، وتوقفت في وسط الطريق. حاولت أن تشغله، لكن دون جدوى. جلست سريعة في مكانها، تشاهد السيارات الأخرى تمر من جانبها، وتشعر بالخجل والحزن.
+
+مرّت سيارة قديمة صدئة، وتوقفت بجانبها. كانت سيارة قديمة جداً، اسمها "صديقة". قالت صديقة: "ما بك يا سريعة؟ هل تحتاجين مساعدة؟"
+
+قالت سريعة بخجل: "محركي تعطل، ولا أستطيع الحركة. لكن لا أستحق مساعدتك، فأنا كنت أسخر منك ومن السيارات القديمة مثلك."
+
+ابتسمت صديقة وقالت: "لا تقولي هذا. كلنا نحتاج إلى مساعدة في وقت ما. تعالي، سأسحبك إلى خط النهاية."
+
+ربطت صديقة حبلاً بمقدمتها، وربطت الطرف الآخر بسريعة، وبدأت تسحبها ببطءٍ نحو خط النهاية. كانت السيارات الأخرى تمر من جانبهما، لكن صديقة لم تهتم، واستمرت في السير ببطء.
+
+عندما وصلا إلى خط النهاية، صفق الجميع لهما. لم تفز سريعة بالسباق، لكنها شعرت بشعورٍ أجمل من الفوز. شعرت بالامتنان والحب لصديقة.
+
+قالت سريعة والدموع في عينيها: "شكراً لك يا صديقة! لقد علمتني درساً لن أنساه أبداً. التواضع واحترام الآخرين أهم من الفوز."`,
+        questions: [
+            { q: 'لماذا كانت سريعة متكبرة؟', options: ['لأنها قوية', 'لأنها الأسرع والأجمل', 'لأنها كبيرة'], correct: 1, explanation: 'سريعة كانت متكبرة لأنها أسرع سيارة في المدينة.' },
+            { q: 'ماذا حدث لسريعة في منتصف السباق؟', options: ['فازت بالسباق', 'تعطل محركها', 'ضاعت'], correct: 1, explanation: 'محرك سريعة تعطل فجأة وتوقفت.' },
+            { q: 'من ساعد سريعة؟', options: ['سيارة جديدة', 'سيارة قديمة اسمها صديقة', 'لم يساعدها أحد'], correct: 1, explanation: 'سيارة قديمة اسمها صديقة سحبتها إلى خط النهاية.' }
+        ]
+    },
+    {
+        id: 6, emoji: '🚐', title: 'سيارة الإسعاف النشيطة والطفل المريض', desc: 'قصة عن سرعة الاستجابة وإنقاذ الأرواح', category: 'cars', age: '4', color1: '#ffffff', color2: '#ef4444',
+        text: `في مدينةٍ كبيرة، كانت هناك سيارة إسعاف بيضاء اسمها "مسعفة". كانت مسعفة تعمل في المستشفى الرئيسي في المدينة. كانت دائماً مستعدة، ليلاً ونهاراً، لمساعدة أي شخص يحتاج إليها.
+
+كانت مسعفة تعرف أن كل ثانية مهمة في عملها. كانت تنطلق بسرعة كبيرة عندما تسمع صوت الاستغاثة، وتشق طريقها وسط السيارات، حتى تصل إلى المريض بأسرع وقت ممكن.
+
+في ليلةٍ من ليالي الشتاء الباردة، كانت مسعفة ترتاح في مرآب المستشفى. فجأة، رنّ جرس الإنذار! كان هناك اتصال من بيت في حيٍّ بعيد: "النجدة! ابني الصغير مريض جداً! لا يستطيع التنفس! أرجوكم أسرعوا!"
+
+انطلقت مسعفة بسرعة البرق. كانت الشوارع فارغة في تلك الليلة، لكن المطر كان ينزل بغزارة، والطرق كانت زلقة. كانت مسعفة حذرة، لكنها لم تتباطأ أبداً. كانت تعرف أن حياة طفلٍ صغير تعتمد على سرعتها.
+
+وصلت مسعفة إلى البيت في وقتٍ قياسي. كان البيت صغيراً، وفيه أمٌّ خائفة تحمل طفلها الصغير "سامي"، الذي كان عمره ثلاث سنوات فقط. كان سامي يلهث، ووجهه شاحب، وكان يتألم بشدة.
+
+فتحت مسعفة أبوابها الخلفية، وساعدت الأم على وضع سامي داخل الإسعاف. ثم انطلقت مسرعة نحو المستشفى، بينما كانت الأم تبكي وتصلي من أجل ابنها.
+
+في الطريق، كانت مسعفة تحاول تهدئة الأم. قالت: "لا تخافي يا أم سامي. سنصل إلى المستشفى قريباً، والأطباء سيعتنون بسامي. أنا أسرع سيارة إسعاف في المدينة!"
+
+وصلت مسعفة إلى المستشفى في أقل من عشر دقائق، رغم أن المسافة كانت تستغرق عشرين دقيقة عادة. كان الأطباء في انتظارها، وأخذوا سامي فوراً إلى غرفة الطوارئ.
+
+بعد ساعتين، خرج الطبيب وقال للأم: "الحمد لله، سامي بخير الآن. لو تأخرتم دقيقة واحدة، لكان الأمر خطيراً. شكراً لسرعة الإسعاف!"
+
+بكت الأم من الفرح، واحتضنت سامي الذي كان قد استعاد وعيه. ثم ذهبت إلى مسعفة، واحتضنتها وقالت: "شكراً لك يا مسعفة! أنت أنقذتِ حياة ابني! لن أنسى هذا الجميل أبداً!"
+
+شعرت مسعفة بسعادة غامرة. قالت: "هذا عملي، وهذا واجبي. أنا سعيدة لأن سامي بخير."`,
+        questions: [
+            { q: 'ماذا كانت مسعفة تفعل عندما رن جرس الإنذار؟', options: ['كانت تلعب', 'كانت ترتاح في المستشفى', 'كانت تأكل'], correct: 1, explanation: 'مسعفة كانت ترتاح في مرآب المستشفى.' },
+            { q: 'لماذا كان سامي بحاجة إلى الإسعاف؟', options: ['كان جائعاً', 'كان مريضاً ولا يستطيع التنفس', 'كان يلعب'], correct: 1, explanation: 'سامي كان مريضاً جداً ولا يستطيع التنفس.' },
+            { q: 'كيف شكرت الأم مسعفة؟', options: ['لم تشكرها', 'احتضنتها وشكرتها', 'أعطتها نقوداً'], correct: 1, explanation: 'الأم بكت من الفرح واحتضنت مسعفة وشكرتها.' }
+        ]
+    },
+    {
+        id: 7, emoji: '🚒', title: 'سيارة الإطفاء الشجاعة والقطة الصغيرة', desc: 'قصة عن الشجاعة والتضحية من أجل الآخرين', category: 'cars', age: '4', color1: '#ef4444', color2: '#f97316',
+        text: `في مدينةٍ هادئة، كانت هناك سيارة إطفاء حمراء كبيرة اسمها "مطفئة". كانت مطفئة تعمل في محطة الإطفاء المركزية. كانت قوية وشجاعة، وكانت دائماً مستعدة لمواجهة أي حريق، مهما كان خطيراً.
+
+كانت مطفئة تحب عملها كثيراً. كانت تشعر بالفخر عندما تنقذ حياة إنسان أو حيوان من النار. وكانت تتدرب كل يوم، لتكون دائماً في أفضل حالة.
+
+في صباح يومٍ من أيام الصيف الحارة، ارتفعت درجة الحرارة كثيراً، وكانت الرياح قوية. فجأة، رنّ جرس الإنذار! كان هناك حريق في أحد البيوت في الحي القديم!
+
+انطلقت مطفئة بسرعة، ومعها فريق من رجال الإطفاء الشجعان. عندما وصلوا، وجدوا بيتاً صغيراً تشتعل فيه النيران من كل جانب. كانت النار عالية، والدخان كثيف، وكان الناس يصرخون من حولهم.
+
+سمعت مطفئة صوتاً صغيراً يأتي من داخل البيت: "مياو! مياو!" كان صوت قطة صغيرة عالقة داخل البيت المشتعل!
+
+قال أحد رجال الإطفاء: "لا يمكننا الدخول! النار قوية جداً! النار ستحرق كل شيء!"
+
+لكن مطفئة لم تستسلم. قالت: "لا بد أن نساعد تلك القطة المسكينة! لا يمكننا أن نتركها تحترق!"
+
+بدأت مطفئة برش الماء على النار، محاولةً إخمادها. كانت النار قوية، لكن مطفئة كانت أقوى. استمرت في رش الماء، وكان رجال الإطفاء يساعدونها.
+
+بعد دقائق من المعركة مع النار، تمكنت مطفئة من فتح طريق إلى داخل البيت. دخل أحد رجال الإطفاء الشجعان، ووجد القطة الصغيرة مختبئة تحت سرير، ترتجف من الخوف.
+
+أخرج الرجل القطة، وأعطاها لمطفئة، التي احتضنتها بحنان. كانت القطة صغيرة جداً، بيضاء اللون، بعيون خضراء جميلة. كانت خائفة جداً، لكنها كانت بخير.
+
+فرح الجميع! صفق الناس لمطفئة ولرجال الإطفاء الشجعان. جاءت صاحبة القطة، وهي تبكي من الفرح، وقالت: "شكراً لكم! هذه القطة هي كل ما أملك في الدنيا! لقد أنقذتم حياتها!"
+
+شعرت مطفئة بسعادة غامرة. قالت: "لا شكر على واجب. إنقاذ الأرواح، سواء كانت بشراً أو حيوانات، هو أهم شيء في عملنا."`,
+        questions: [
+            { q: 'ماذا كان يحترق في البيت؟', options: ['أثاث', 'قطة صغيرة عالقة', 'كتب'], correct: 1, explanation: 'قطة صغيرة كانت عالقة داخل البيت المشتعل.' },
+            { q: 'لماذا لم يستطع رجال الإطفاء الدخول في البداية؟', options: ['الباب مغلق', 'النار قوية جداً', 'لا يوجد ماء'], correct: 1, explanation: 'النار كانت قوية جداً في البداية.' },
+            { q: 'ماذا فعلت مطفئة بعد إنقاذ القطة؟', options: ['غضبت', 'شعرت بسعادة غامرة', 'ذهبت للنوم'], correct: 1, explanation: 'مطفئة شعرت بسعادة غامرة لأنها أنقذت حياة.' }
+        ]
+    },
+    {
+        id: 8, emoji: '🚓', title: 'سيارة الشرطة الحكيمة وحل المشاكل', desc: 'قصة عن العدل والحكمة في حل النزاعات', category: 'cars', age: '4', color1: '#1e40af', color2: '#3b82f6',
+        text: `في مدينةٍ كبيرة، كانت هناك سيارة شرطة سوداء وبيضاء اسمها "عدالة". كانت عدالة تعمل في مركز الشرطة، وكانت مهمتها الحفاظ على النظام وحل المشاكل بين السيارات والناس.
+
+كانت عدالة معروفة بحكمتها وعدلها. لم تكن تستخدم القوة أبداً، بل كانت تستخدم العقل والحكمة لحل أي مشكلة. كانت تقول دائماً: "المشاكل تُحل بالكلام، لا بالصراخ."
+
+في يومٍ من الأيام، وردت شكوى إلى مركز الشرطة: هناك مشكلة كبيرة في سوق الخضار! تشاجر ثلاثة تجار على مكانٍ واحد في السوق، وكل واحد يقول إن المكان له.
+
+ذهبت عدالة إلى السوق، ووجدت ثلاثة تجار: تاجر تفاح، وتاجر برتقال، وتاجر موز. كانوا يصرخون في وجه بعضهم البعض، والسوق في فوضى.
+
+قال تاجر التفاح: "أنا أول من وصل! المكان لي!"
+
+قال تاجر البرتقال: "لا! أنا دفعت أجراً أكثر! المكان لي!"
+
+قال تاجر الموز: "كلاكما مخطئ! أنا هنا منذ سنوات! المكان لي!"
+
+جلس الثلاثة يصرخون، ولا أحد يستمع للآخر. اقتربت عدالة منهم، وقالت بصوتٍ هادئ: "هدوءاً يا سادة! لا يمكننا حل المشكلة بالصراخ. دعونا نتحدث بهدوء."
+
+سكت التجار عندما رأوا سيارة الشرطة. قالت عدالة: "أخبرني كل واحد منكم بقصته، واحداً تلو الآخر."
+
+استمعت عدالة لكل تاجر باهتمام. فهمت أن تاجر التفاح وصل أولاً، لكنه لم يدفع الأجر. وتاجر البرتقال دفع أكثر، لكنه وصل متأخراً. وتاجر الموز كان يعمل هناك منذ سنوات، لكنه لم يدفع الأجر مؤخراً.
+
+فكرت عدالة قليلاً، ثم قالت: "لقد وجدت حلاً عادلاً. المكان أمام السوق، حيث يمر الناس أكثر، سيكون من نصيب تاجر الموز، لأنه يعمل هنا منذ سنوات وهو معروف للناس. المكان في الوسط سيكون لتاجر البرتقال، لأنه دفع أكثر. أما تاجر التفاح، فسيكون له مكانٌ آخر بجانب السوق، وأنا سأساعده في بناء كشك جديد."
+
+نظر التجار الثلاثة إلى بعضهم البعض. كان الحل عادلاً، وأرضى الجميع. قال تاجر التفاح: "هذا حلٌ جيد! أنا موافق!"
+
+قال تاجر البرتقال: "أنا أيضاً موافق!"
+
+قال تاجر الموز: "شكراً لك يا عدالة! لقد حللت مشكلتنا بحكمة!"`,
+        questions: [
+            { q: 'كم تاجراً تشاجر في السوق؟', options: ['اثنان', 'ثلاثة', 'أربعة'], correct: 1, explanation: 'ثلاثة تجار: تفاح وبرتقال وموز.' },
+            { q: 'كيف حلّت عدالة المشكلة؟', options: ['بالقوة', 'بالحكمة والعدل', 'بالصراخ'], correct: 1, explanation: 'عدالة حلّت المشكلة بالحكمة والعدل، فأرضت الجميع.' },
+            { q: 'من حصل على المكان أمام السوق؟', options: ['تاجر التفاح', 'تاجر البرتقال', 'تاجر الموز'], correct: 2, explanation: 'تاجر الموز لأنه يعمل هناك منذ سنوات.' }
+        ]
+    },
+    {
+        id: 9, emoji: '🦁', title: 'الأسد الصغير شجاع والظلام', desc: 'قصة مؤثرة عن التغلب على الخوف والشجاعة الحقيقية', category: 'courage', age: '4', color1: '#f59e0b', color2: '#fbbf24',
+        text: `في غابةٍ خضراء واسعة، عاشت عائلة من الأسود في كهفٍ كبير تحت شجرةٍ عظيمة. كان في العائلة شبل صغير اسمه "شجاع". كان شجاع أحب الأشبال إلى قلب أمه، وكان فضولياً ويحب اللعب.
+
+لكن شجاع كان يخاف من شيء واحد فقط: الظلام! كلما حلّ الليل، كان شجاع يختبئ في أعمق زاوية في الكهف، ويرتجف من الخوف. كان يخاف من الظلال التي تتحرك، ومن الأصوات الغريبة التي يسمعها، ومن العتمة التي تغطي كل شيء.
+
+قالت له أمه في يوم من الأيام: "يا شجاع، الظلام ليس مخيفاً. الظلام مجرد غياب النور. لا يوجد فيه ما يخيف!"
+
+لكن شجاع لم يصدقها. كان يقول: "لا، أمي! الظلام مخيف! أرى فيه أشياء غريبة!"
+
+في ليلةٍ من الليالي، كان شجاع نائماً في الكهف، عندما سمع صوتاً صغيراً يأتي من بعيد: "ساعدوني! ساعدوني!"
+
+كان الصوت صوت صديقه الأرنب الصغير "أرنوب". كان أرنوب قد ضاع في الغابة أثناء الليل، ولم يستطع العودة إلى بيته. كان يبكي ويصرخ من الخوف.
+
+سمع شجاع صراخ صديقه، فاستيقظ فزعاً. كان قلبه ينبض بسرعة. قال لنفسه: "صديقي في خطر! يجب أن أساعده!"
+
+لكنه تذكر الظلام، فتردد. قال: "لكن الظلام مخيف! لا أستطيع الخروج!"
+
+ثم سمع صرخة أرنوب مرة أخرى: "ساعدوني! أنا خائف جداً!"
+
+في تلك اللحظة، نسى شجاع خوفه. فكر فقط في صديقه الذي يحتاج إليه. وقف، وخرج من الكهف، وبدأ يمشي في الغابة المظلمة.
+
+كانت الغابة في الليل مختلفة تماماً. كانت الأشجار تبدو وكأنها وحوش، والظلال تتحرك، والأصوات غريبة. لكن شجاع استمر في المشي، وهو يفكر في صديقه.
+
+كان ينادي: "أرنوب! أرنوب! أين أنت؟"
+
+وأخيراً، سمع صوتاً ضعيفاً: "أنا هنا! تحت الشجرة الكبيرة!"
+
+ذهب شجاع إلى الشجرة، ووجد أرنوب مختبئاً، يرتجف من الخوف. قال شجاع: "لا تخف يا صديقي! أنا هنا!"
+
+احتضن أرنوب شجاع بقوة، وقال: "شكراً لك يا شجاع! لقد أنقذتني!"
+
+أخذ شجاع صديقه، وعادا معاً إلى الكهف. في الطريق، لاحظ شجاع أن الظلام لم يكن مخيفاً كما كان يظن. كانت النجوم تلمع في السماء، والقمر ينير الطريق، وكانت الغابة جميلة في الليل.
+
+عندما وصلا إلى الكهف، كانت أم شجاع تنتظرهما. احتضنت شجاعاً بقوة، وقالت: "لقد كنت شجاعاً حقاً يا ابني!"`,
+        questions: [
+            { q: 'من كان يخاف من الظلام؟', options: ['الأرنب', 'الأسد الصغير شجاع', 'الأم'], correct: 1, explanation: 'شجاع كان يخاف من الظلام.' },
+            { q: 'من ضاع في الغابة؟', options: ['شجاع', 'أرنوب', 'الأسد الكبير'], correct: 1, explanation: 'أرنوب الأرنب الصغير ضاع في الغابة.' },
+            { q: 'ماذا تعلم شجاع في النهاية؟', options: ['الظلام مخيف', 'الشجاعة هي فعل الصواب رغم الخوف', 'لا يجب مساعدة الأصدقاء'], correct: 1, explanation: 'الشجاعة الحقيقية هي فعل الصواب حتى لو كنا خائفين.' }
+        ]
+    },
+    {
+        id: 10, emoji: '🐢', title: 'السلحفاة صبورة والسباق الكبير', desc: 'قصة عن الصبر والمثابرة والنجاح', category: 'patience', age: '4', color1: '#10b981', color2: '#34d399',
+        text: `في غابةٍ بعيدة، كانت تعيش سلحفاة اسمها "صبورة". كانت صبورة بطيئة جداً في المشي، لكنها كانت معروفة بصبرها وحكمتها. كانت تحب الجلوس تحت الأشجار، تشاهد الحيوانات تلعب، وتستمتع بجمال الطبيعة.
+
+في يومٍ من الأيام، قررت الحيوانات إقامة سباق كبير. سيكون السباق بين أسرع حيوانات الغابة: الأرنب، والغزال، والفهد، والذئب. كان الجميع متحمساً، والكل يتحدث عن السباق.
+
+اقتربت صبورة من الأرنب وقالت: "هل يمكنني المشاركة في السباق؟"
+
+ضحك الأرنب بصوتٍ عالٍ، وقال: "أنتِ؟! تريدين المشاركة في السباق؟! أنتِ أبطأ مخلوق في الغابة! ستنتهي من السباق بعد سنة!"
+
+ضحكت الحيوانات كلها. لكن صبورة لم تحزن. قالت بهدوء: "سأشارك، وسأرى ماذا سيحدث."
+
+بدأ السباق في صباح يومٍ مشمس. انطلقت الحيوانات السريعة كالسهم، بينما بدأت صبورة تمشي ببطءٍ شديد. بعد دقائق، اختفت الحيوانات السريعة عن الأنظار، وبقيت صبورة وحدها، تمشي بخطواتٍ ثابتة.
+
+كانت صبورة تتعب، لكنها لم تتوقف. كانت تقول لنفسها: "خطوة بعد خطوة، سأصل."
+
+بعد ساعتين، وصلت صبورة إلى منتصف الطريق. هناك، وجدت الأرنب نائماً تحت شجرة! كان الأرنب قد تعب من الجري السريع، فقرر أن يأخذ قسطاً من الراحة. كان يظن أن صبورة لن تصل أبداً، فسمح لنفسه بالنوم.
+
+نظرت صبورة إلى الأرنب النائم، وابتسمت. لم توقظه، بل استمرت في المشي. كانت تعرف أن كل دقيقة مهمة.
+
+مرت ساعات، واستيقظ الأرنب مذعوراً. نظر حوله، فلم يجد أحداً. جرى بأقصى سرعة، لكنه عندما وصل إلى خط النهاية، وجد صبورة قد وصلت قبله!
+
+صفقت الحيوانات كلها لصبورة، ورفعتها على الأكتاف. كانت صبورة متعبة، لكنها سعيدة جداً. قالت: "البطء مع المثابرة أفضل من السرعة مع الغرور."
+
+شعر الأرنب بالخجل، وذهب إلى صبورة، وقال: "أنا آسف يا صبورة. لقد سخرت منك، لكنك أثبتِ أنك الأفضل."`,
+        questions: [
+            { q: 'لماذا ضحكت الحيوانات على صبورة؟', options: ['لأنها كبيرة', 'لأنها بطيئة جداً', 'لأنها صغيرة'], correct: 1, explanation: 'ضحكوا لأن صبورة بطيئة جداً في المشي.' },
+            { q: 'ماذا فعل الأرنب في منتصف السباق؟', options: ['استمر في الجري', 'نام تحت شجرة', 'ساعد صبورة'], correct: 1, explanation: 'الأرنب نام تحت شجرة ظناً أنه سيفوز بسهولة.' },
+            { q: 'من فاز بالسباق في النهاية؟', options: ['الأرنب', 'الغزال', 'السلحفاة صبورة'], correct: 2, explanation: 'صبورة فازت بفضل صبرها ومثابرتها.' }
+        ]
+    },
+    {
+        id: 11, emoji: '🐰', title: 'الأرنب صادق والصدق المنجي', desc: 'قصة مؤثرة عن الصدق وأهميته في حياتنا', category: 'honesty', age: '4', color1: '#a78bfa', color2: '#c4b5fd',
+        text: `في بيتٍ صغيرٍ جميل، عاشت عائلة من الأرانب. كان في العائلة أرنب صغير اسمه "صادق". كان صادق أحب الأرانب إلى قلب أمه، وكان معروفاً بين الجميع بصدقه وأمانته.
+
+كانت أم صادق تحب المزهريات الجميلة. كانت عندها مزهرية قديمة، ورثتها عن جدتها، وكانت تعتز بها كثيراً. كانت المزهرية زرقاء اللون، وعليها رسومات ذهبية جميلة. كانت أم صادق تقول دائماً: "هذه المزهرية أغلى شيء عندي، لأنها ذكرى من جدتي."
+
+في يومٍ من الأيام، كانت أم صادق خارج البيت. كان صادق يلعب في الصالة بالكرة، رغم أن أمه نصحته ألا يلعب بالكرة في الصالة. لكن صادق لم يستمع.
+
+وفجأة، انطلقت الكرة بقوة، واصطدمت بالمزهرية! سقطت المزهرية على الأرض، وانكسرت إلى قطع صغيرة!
+
+جمد صادق في مكانه، وهو ينظر إلى المزهرية المكسورة. قلبه كان ينبض بسرعة، وشعر بخوفٍ شديد. قال لنفسه: "ماذا أفعل؟! أمي ستحزن كثيراً! وستغضب مني!"
+
+فكر صادق في الهروب، أو في إخفاء المزهرية المكسورة، أو في الكذب على أمه ويقول إن القطة كسرتها. لكن قلبه كان يقول له: "لا، الصدق أفضل. يجب أن أقول الحقيقة."
+
+جلس صادق على الأرض، وبدأ يفكر. تذكر ما قالته له أمه دائماً: "الصدق منجاة. الكذب لا ينفع أبداً."
+
+عندما عادت أم صادق، رأت المزهرية المكسورة على الأرض. نظرت إلى صادق، وقالت: "ماذا حدث يا صادق؟"
+
+نظر صادق إلى الأرض، وقال بصوتٍ منخفض: "أنا آسف يا أمي. أنا كسرت المزهرية. كنت ألعب بالكرة في الصالة، رغم أنك نهيتني. أنا آسف جداً."
+
+صمتت الأم للحظة. نظرت إلى المزهرية المكسورة، ثم إلى صادق. توقعت أن تغضب، لكنها بدلاً من ذلك، احتضنت صادق بقوة، وقالت: "شكراً لك يا صادق لأنك قلت الحقيقة. الصدق أهم من أي مزهرية في العالم. أنا فخورة بك."
+
+بكى صادق من الفرح، وقال: "أنا آسف يا أمي. لن ألعب بالكرة في الصالة مرة أخرى."`,
+        questions: [
+            { q: 'ماذا كسر الأرنب صادق؟', options: ['نافذة', 'مزهرية أمه', 'لعبة'], correct: 1, explanation: 'صادق كسر مزهرية أمه الثمينة.' },
+            { q: 'لماذا كسر صادق المزهرية؟', options: ['كان غاضباً', 'كان يلعب بالكرة في الصالة', 'بسبب الرياح'], correct: 1, explanation: 'كان يلعب بالكرة رغم نهي أمه له.' },
+            { q: 'ماذا فعلت الأم عندما عرفت الحقيقة؟', options: ['غضبت كثيراً', 'احتضنته وشكرته على صدقه', 'عاقبته'], correct: 1, explanation: 'الأم احتضنت صادقاً وشكرته لأنه قال الحقيقة.' }
+        ]
+    },
+    {
+        id: 12, emoji: '🐝', title: 'النحلة نشيطة وخلية العسل', desc: 'قصة عن التعاون والعمل الجماعي', category: 'teamwork', age: '4', color1: '#fbbf24', color2: '#fcd34d',
+        text: `في حديقةٍ جميلةٍ مليئة بالأزهار الملونة، كانت تعيش خلية نحل كبيرة. في الخلية، عاشت مئات النحلات، يعملن معاً بجدٍ ونشاط. كان لكل نحلة وظيفة محددة: بعضهن يجمعن الرحيق، وبعضهن يصنعن العسل، وبعضهن يحرسن الخلية.
+
+كانت هناك نحلة صغيرة اسمها "نشيطة". كانت نشيطة أصغر نحلة في الخلية، لكنها كانت الأكثر نشاطاً وحيوية. كانت تحب عملها كثيراً، وتستيقظ قبل الجميع، وتعمل حتى وقت متأخر.
+
+في يومٍ من الأيام، هبت عاصفة قوية على الحديقة. كانت الرياح شديدة، والأمطار غزيرة. سقطت أزهار كثيرة على الأرض، وتناثرت في كل مكان. عندما توقفت العاصفة، خرجت النحلات ليجمعن الرحيق، فوجدن أن الأزهار قد تضررت كثيراً.
+
+قالت النحلة الكبيرة: "ماذا سنفعل؟ الأزهار قليلة جداً، ولن نستطيع جمع رحيق كافٍ لصنع العسل!"
+
+حزنت النحلات، وبدأت تبكي. لكن نشيطة لم تحزن. قالت: "لا تبكين! لنتعاون جميعاً، ونبحث عن الأزهار الباقية!"
+
+قالت النحلة الكبيرة: "لكن الأزهار الباقية متفرقة في كل مكان. بعضها في أعالي الجبال، وبعضها في الأودية البعيدة. كيف سنصل إليها جميعاً؟"
+
+فكرت نشيطة، ثم قالت: "لنقسم أنفسنا إلى مجموعات! كل مجموعة تذهب إلى مكان مختلف. نحن كثيرات، وسنتمكن من جمع رحيق كافٍ إذا تعاونا!"
+
+أعجبت النحلات بفكرة نشيطة. قسّمت النحلات إلى خمس مجموعات: مجموعة تذهب إلى الجبال، ومجموعة إلى الأودية، ومجموعة إلى الحقول، ومجموعة إلى الغابات، ومجموعة تبقى في الخلية لتحرسها.
+
+انطلقت كل مجموعة في طريقها. واجهت المجموعات صعوبات كثيرة: الرياح القوية، والمسافات الطويلة، والحيوانات التي تحاول أكل النحلات. لكن النحلات لم يستسلمن. تعاونّ مع بعضهن، وساعدن بعضهن، وشجعن بعضهن.
+
+في المساء، عادت كل المجموعات إلى الخلية، وكل واحدة تحمل رحيقاً كثيراً. اجتمع الرحيق كله، وكان كافياً لصنع كمية كبيرة من العسل.
+
+فرحت النحلات كثيراً. قالت النحلة الكبيرة: "لولا تعاوننا، لما تمكنا من جمع هذا الرحيق كله! نشيطة كانت محقة: التعاون هو سر النجاح!"`,
+        questions: [
+            { q: 'ما اسم النحلة الصغيرة؟', options: ['حلوة', 'نشيطة', 'جميلة'], correct: 1, explanation: 'اسمها نشيطة لأنها كانت نشيطة جداً.' },
+            { q: 'ماذا حدث للحديقة بعد العاصفة؟', options: ['أزهار كثيرة تضررت', 'لا شيء', 'الحديقة اختفت'], correct: 0, explanation: 'العاصفة أسقطت أزهاراً كثيرة.' },
+            { q: 'كيف جمعت النحلات الرحيق؟', options: ['بالتعاون وتقسيم العمل', 'بمساعدة البشر', 'بدون خطة'], correct: 0, explanation: 'تعاونّ وقسّمن أنفسهن إلى مجموعات.' }
+        ]
+    },
+    {
+        id: 13, emoji: '🐘', title: 'الفيل طيب والحيوانات الصغيرة', desc: 'قصة عن الرحمة والعطف على الضعفاء', category: 'compassion', age: '4', color1: '#64748b', color2: '#94a3b8',
+        text: `في غابةٍ كبيرة، كان يعيش فيل كبير اسمه "طيب". كان طيب أكبر حيوان في الغابة، وأقواه. كانت لديه أذنان كبيرتان، وخرطوم طويل، وأنياب قوية. لكن رغم قوته وحجمه الكبير، كان طيب ألطف الحيوانات وأرحمها.
+
+كان طيب يحب مساعدة الحيوانات الصغيرة. كان يساعدها في الوصول إلى الفاكهة العالية، ويحملها على ظهره عندما تكون متعبة، ويحميها من الحيوانات المفترسة. كان الجميع يحبه ويحترمه.
+
+في يومٍ من الأيام، هبت عاصفة قوية على الغابة. كانت الرياح شديدة، والأمطار غزيرة. سقطت أشجار كثيرة، وتناثرت في كل مكان. كانت الحيوانات خائفة، وتبحث عن ملجأ.
+
+في خضم العاصفة، سقط عصفور صغير من عشه! كان العصفور قد فقس حديثاً، ولم يكن يعرف الطيران بعد. سقط من أعلى الشجرة، ووقع على الأرض، وسط الأمطار والرياح.
+
+كان العصفور يبكي، وينادي: "أمي! أمي! ساعديني!" لكن أمه كانت بعيدة، ولا تستطيع الوصول إليه في هذه العاصفة.
+
+سمع طيب صوت العصفور الصغير. كان طيب في ملجأه، يحتمي من العاصفة. لكنه سمع الصوت، وقرر أن يخرج لمساعدة العصفور.
+
+خرج طيب في العاصفة، وهو يواجه الرياح والأمطار. مشى ببطء نحو الصوت، حتى وجد العصفور الصغير، يرتجف من البرد والخوف.
+
+رفع طيب العصفور بخرطومه بحنان، ووضعه على ظهره، حيث كان دافئاً. ثم عاد إلى ملجأه، وأخذ العصفور معه.
+
+في الملجأ، كان طيب يدفئ العصفور بجسمه الكبير. كان العصفور خائفاً، لكنه شعر بالأمان مع طيب. قال طيب: "لا تخف يا صغيري، أنا معك. العاصفة ستنتهي قريباً."
+
+بعد ساعات، توقفت العاصفة. خرج طيب من ملجأه، وهو يحمل العصفور على ظهره. بحث عن عش العصفور، ووجده قد سقط أيضاً. لكنه وجد أم العصفور، التي كانت تبحث عن صغيرها بقلق.
+
+عندما رأت الأم عصفورها الصغير سالماً، بكت من الفرح. طارت إلى طيب، وحطت على خرطومه، وقالت: "شكراً لك يا طيب! لقد أنقذت حياة ابني!"`,
+        questions: [
+            { q: 'من كان طيب؟', options: ['أسد', 'فيل كبير', 'زرافة'], correct: 1, explanation: 'طيب كان فيلاً كبيراً وقوياً.' },
+            { q: 'ماذا حدث للعصفور الصغير؟', options: ['طار بعيداً', 'سقط من عشه في العاصفة', 'ذهب للنوم'], correct: 1, explanation: 'العصفور سقط من عشه أثناء العاصفة.' },
+            { q: 'ماذا فعل طيب لمساعدة العصفور؟', options: ['تجاهله', 'خرج في العاصفة وأنقذه', 'أكل العصفور'], correct: 1, explanation: 'طيب خرج في العاصفة وأنقذ العصفور ودفأه.' }
+        ]
+    },
+    {
+        id: 14, emoji: '👩', title: 'أمي الحنونة وحب لا ينتهي', desc: 'قصة مؤثرة عن حب الأم وتضحياتها', category: 'family', age: '4', color1: '#ec4899', color2: '#f472b6',
+        text: `في بيتٍ صغيرٍ دافئ، عاشت أم حنونة مع أطفالها الثلاثة: سارة، ومحمد، وعلي. كانت الأم تعمل بجدٍ لتوفير كل ما يحتاجه أطفالها. كانت تستيقظ قبل الفجر، وتعدّ الفطور، وتجهز الأطفال للمدرسة، وتعمل طوال النهار، ثم تعود في المساء لتحضير العشاء، ومساعدة الأطفال في واجباتهم، والاستماع إلى قصصهم.
+
+كان الأطفال يحبون أمهم كثيراً، لكنهم لم يقدروا كل ما تفعله من أجلهم. كانوا يعتبرون كل شيء من حقهم، ولم يشكروها كثيراً.
+
+في يومٍ من الأيام، مرضت الأم. كانت حرارتها عالية، ولم تستطع النهوض من السرير. حاولت أن تقوم لتعدّ الفطور للأطفال، لكنها لم تستطع. سقطت على الأرض من التعب.
+
+سمع الأطفال صوت سقوط أمهم، فجاؤوا مسرعين. وجدوا أمهم على الأرض، شاحبة الوجه، وتتنفس بصعوبة. خاف الأطفال كثيراً. قال محمد: "أمي! أمي! ماذا حدث لك؟!"
+
+فتحت الأم عينيها بصعوبة، وقالت بصوت ضعيف: "لا تخافوا يا أطفالي. أنا فقط متعبة قليلاً. سأكون بخير."
+
+لكن الأطفال عرفوا أن أمهم مريضة جداً. لم يعرفوا ماذا يفعلون. لم يكونوا معتادين على الاعتناء بأنفسهم، لأن أمهم كانت دائماً تفعل كل شيء.
+
+قالت سارة: "يجب أن نعتني بأمي! هي اعتنت بنا دائماً، والآن جاء دورنا!"
+
+اتفق الأطفال على تقسيم المهام. سارة، الأخت الكبرى، ستقوم بالطبخ والتنظيف. محمد سيذهب إلى الصيدلية ليحضر الدواء. وعلي الصغير سيبقى بجانب أمه ليطمئنها.
+
+عمل الأطفال بجدٍ طوال اليوم. طبخت سارة شوربة ساخنة لأمها، رغم أنها لم تكن تجيد الطبخ. أعدت لها كوباً من الشاي بالعسل. أخذت الدواء من محمد، وأعطته لأمها.
+
+جلس علي بجانب أمه، وأمسك يدها الصغيرة، وقال: "لا تخافي يا أمي، أنا معك. سأبقى بجانبك حتى تشفي."
+
+نظرت الأم إلى أطفالها، والدموع في عينيها. لم تستطع الكلام، لكن عينيها كانتا تقولان كل شيء. كانت فخورة بأطفالها، الذين كبروا فجأة في يومٍ واحد.
+
+مرت ثلاثة أيام، والأطفال يعتنون بأمهم بكل حب. في اليوم الرابع، شُفيت الأم بفضل الله ثم بفضل رعاية أطفالها. جلست في السرير، ونظرت إلى أطفالها النائمين حولها، وقد تعبوا من الرعاية. بكت الأم من الفرح، وشكرت الله على نعمة الأطفال.`,
+        questions: [
+            { q: 'كم طفلاً عند الأم؟', options: ['اثنان', 'ثلاثة', 'أربعة'], correct: 1, explanation: 'ثلاثة: سارة ومحمد وعلي.' },
+            { q: 'ماذا حدث للأم؟', options: ['سافرت', 'مرضت ولم تستطع النهوض', 'غضبت'], correct: 1, explanation: 'الأم مرضت بشدة ولم تستطع النهوض من السرير.' },
+            { q: 'ماذا فعل الأطفال؟', options: ['تركوها وحدها', 'اعتنوا بها وقسموا المهام', 'لعبوا'], correct: 1, explanation: 'الأطفال تعاونوا واعتنوا بأمهم بكل حب.' }
+        ]
+    },
+    {
+        id: 15, emoji: '👨', title: 'أبي القوي وحماية العائلة', desc: 'قصة عن حب الأب وحمايته لعائلته', category: 'family', age: '4', color1: '#0891b2', color2: '#06b6d4',
+        text: `في بيتٍ جميل، عاش أب قوي وحنون مع زوجته وأطفاله: سامي وسارة. كان الأب يعمل بجدٍ لتوفير حياة كريمة لعائلته. كان يحب أطفاله كثيراً، وكان دائماً موجوداً عندما يحتاجونه.
+
+كان سامي، الطفل الصغير، يخاف من الظلام. كل ليلة، كان يختبئ تحت غطائه، ويرتجف عندما ينطفئ النور. كان يخاف من الظلال، ومن الأصوات، ومن كل شيء في العتمة.
+
+في ليلةٍ من الليالي، كان سامي في سريره، والنور مطفأ. سمع صوتاً غريباً يأتي من الخارج، فخاف كثيراً. بدأ يبكي، ونادى: "أبي! أبي! أنا خائف!"
+
+سمع الأب صوت سامي، فجاء مسرعاً إلى غرفته. جلس بجانبه على السرير، وقال: "ما بك يا سامي؟ لماذا تبكي؟"
+
+قال سامي وهو يبكي: "أنا خائف من الظلام يا أبي! سمعت صوتاً غريباً!"
+
+احتضن الأب سامي بقوة، وقال: "لا تخف يا حبيبي. أنا معك، ولن أتركك أبداً. الظلام ليس مخيفاً، إنه مجرد غياب النور. وأنا هنا لحمايتك."
+
+أشعل الأب المصباح الصغير بجانب سرير سامي، وجلس بجانبه. قال: "هل تريد أن أحكي لك قصة؟"
+
+فرح سامي، وقال: "نعم! أحب قصصك يا أبي!"
+
+حكى الأب قصة جميلة عن فارس شجاع يحمي الناس من الأشرار. كان سامي يستمع باهتمام، وخوفه بدأ يختفي. عندما انتهت القصة، كان سامي هادئاً وسعيداً.
+
+قال الأب: "أرأيت يا سامي؟ الفارس كان شجاعاً لأنه كان يحمي من يحبهم. أنا أيضاً فارسك، وسأحميك دائماً من كل شيء."
+
+ابتسم سامي، واحتضن أباه، وقال: "أحبك يا أبي! أنت أقوى أب في العالم!"
+
+في اليوم التالي، قرر الأب أن يعلم سامي كيف يتغلب على خوفه من الظلام. أخذه في نزهة ليلية في الحديقة، وأراه النجوم والقمر. قال: "انظر يا سامي، الظلام فيه جمال أيضاً. النجوم تلمع، والقمر ينير. الظلام ليس عدواً، بل صديق."`,
+        questions: [
+            { q: 'من كان يخاف من الظلام؟', options: ['سارة', 'سامي', 'الأب'], correct: 1, explanation: 'سامي الطفل الصغير كان يخاف من الظلام.' },
+            { q: 'ماذا فعل الأب عندما سمع سامي يبكي؟', options: ['غضب', 'جاء مسرعاً وطمأنه', 'تجاهله'], correct: 1, explanation: 'الأب جاء مسرعاً واحتضن سامي وطمأنه بقصة.' },
+            { q: 'ماذا قال الأب لسامي عن الظلام؟', options: ['أنه مخيف', 'أنه جميل وليس عدواً', 'أنه خطر'], correct: 1, explanation: 'الأب علّم سامي أن الظلام فيه جمال وليس عدواً.' }
+        ]
+    },
+    {
+        id: 16, emoji: '👵', title: 'جدتي الحكيمة وقصص الحياة', desc: 'قصة عن حكمة الجدة وحب الأحفاد', category: 'family', age: '4', color1: '#8b5cf6', color2: '#a78bfa',
+        text: `كانت هناك جدة حكيمة اسمها "جدتي". كانت جدتي تعيش في بيتٍ قديمٍ جميل في القرية، بعيداً عن صخب المدينة. كان بيتها محاطاً بحديقةٍ كبيرة، فيها أشجار مثمرة وأزهار جميلة.
+
+كانت جدتي تحب أحفادها كثيراً. كل صيف، كان الأحفاد يأتون لزيارتها في القرية. وكانوا يحبون زيارتها أكثر من أي شيء في العالم، لأن جدتي كانت تحكي لهم أجمل القصص، وتعطيهم أشهى الحلويات، وتحبهم حباً لا ينتهي.
+
+في أحد الأيام، جاء الحفيد الصغير "عمر" إلى جدته، وكان حزيناً. سألته جدتي: "ما بك يا عمر؟ لماذا أنت حزين؟"
+
+قال عمر: "أنا حزين يا جدتي لأن أصدقائي في المدرسة لا يحبونني. يسخرون مني لأنني لا أجيد كرة القدم."
+
+نظرت جدتي إلى عمر بحنان، وقالت: "اجلس يا حبيبي، سأحكي لك قصة."
+
+جلس عمر بجانب جدته، وأصغى باهتمام. بدأت جدتي تحكي: "في يومٍ من الأيام، كان هناك عصفور صغير لا يستطيع الطيران. كان يرى العصافير الأخرى تطير عالياً، وكان يحزن لأنه لا يستطيع. لكن أمه قالت له: 'لا تحزن يا صغيري. لكل مخلوق موهبة خاصة. أنت لا تستطيع الطيران، لكنك تستطيع الغناء بصوت جميل.' وفعلاً، كان العصفور الصغير يغني بصوت أجمل من كل العصافير. وحتى العصافير التي كانت تطير عالياً، كانت تأتي لتسمع غناءه."
+
+نظر عمر إلى جدته، وقال: "هل تعنين أن لكل واحد منا موهبة؟"
+
+ابتسمت جدتي وقالت: "نعم يا حبيبي. أنت لا تجيد كرة القدم، لكنك تجيد الرسم، وتجيد القراءة، وتجيد مساعدة الآخرين. هذه مواهب عظيمة، وأصدقاؤك سيكتشفونها قريباً."
+
+شعر عمر بالسعادة. احتضن جدته، وقال: "شكراً لك يا جدتي! أنتِ أحكم امرأة في العالم!"
+
+في اليوم التالي، عاد عمر إلى المدرسة، وكان يثق بنفسه أكثر. بدأ يرسم لوحات جميلة، ويشاركها مع أصدقائه. أعجب أصدقاؤه برسوماته، وأصبحوا يطلبون منه أن يرسم لهم. شيئاً فشيئاً، أصبح عمر محبوباً بين أصدقائه، ليس لأنه يجيد كرة القدم، بل لأنه يمتلك مواهب أخرى رائعة.`,
+        questions: [
+            { q: 'أين كانت تعيش الجدة؟', options: ['في المدينة', 'في القرية', 'في الجبل'], correct: 1, explanation: 'الجدة كانت تعيش في بيت جميل في القرية.' },
+            { q: 'لماذا كان عمر حزيناً؟', options: ['لأنه مريض', 'لأن أصدقاءه يسخرون منه', 'لأنه جائع'], correct: 1, explanation: 'أصدقاء عمر كانوا يسخرون منه لأنه لا يجيد كرة القدم.' },
+            { q: 'ماذا تعلم عمر من قصة الجدة؟', options: ['كل واحد له موهبة خاصة', 'كرة القدم مهمة', 'لا أحد يحبه'], correct: 0, explanation: 'عمر تعلم أن لكل إنسان موهبة خاصة تميزه.' }
+        ]
+    },
+    {
+        id: 17, emoji: '🌳', title: 'الشجرة الكبيرة وأسرار الغابة', desc: 'قصة عن الطبيعة والصداقة بين الشجرة والحيوانات', category: 'nature', age: '4', color1: '#16a34a', color2: '#4ade80',
+        text: `في قلب غابةٍ خضراء جميلة، كانت تقف شجرة عظيمة، أكبر وأقدم شجرة في الغابة. كانت الشجرة ضخمة، بأوراق خضراء كثيفة، وفروع ممتدة في كل اتجاه. كانت تعيش في الغابة منذ مئات السنين، وكانت تعرف كل أسرارها.
+
+كانت الشجرة صديقة لكل حيوانات الغابة. كانت توفر لهم الظل في أيام الصيف الحارة، والمأوى في ليالي الشتاء الباردة. كانت الطيور تبني أعشاشها على فروعها، والسناجب تخزن طعامها في جذوعها، والفراشات تطير حول أزهارها.
+
+في يومٍ من أيام الربيع، جاء أرنب صغير إلى الشجرة، وكان يبكي. سألته الشجرة: "ما بك يا أرنوب؟ لماذا تبكي؟"
+
+قال أرنوب: "أنا حزين يا شجرة. أنا صغير وضعيف، ولا أستطيع حماية نفسي من الحيوانات المفترسة. أتمنى لو كنت قوياً مثلك."
+
+ابتسمت الشجرة وقالت: "لا تحزن يا أرنوب. القوة ليست في الحجم. أنت سريع وذكي، وهاتان صفتان عظيمتان. الثعلب قد يكون قوياً، لكنك تستطيع الهروب منه بسرعتك. والنسر قد يكون كبيراً، لكنك تستطيع الاختباء في جحورك الصغيرة. كل مخلوق له ميزته الخاصة."
+
+فكر أرنوب في كلام الشجرة، واقتنع. شكر الشجرة، وذهب يلعب مع أصدقائه، وهو يشعر بالفخر بنفسه.
+
+في يومٍ آخر، جاءت سنجابة صغيرة إلى الشجرة، وكانت قلقة. سألتها الشجرة: "ما بك يا سنجابة؟ لماذا أنت قلقة؟"
+
+قالت السنجابة: "أنا قلقة يا شجرة. الشتاء قادم، ولم أجمع طعاماً كافياً. أنا أخاف أن أجوع في الشتاء."
+
+ابتسمت الشجرة وقالت: "لا تخافي يا سنجابة. لقد خزنت الكثير من البندق في جذعي طوال الصيف. عندما يأتي الشتاء، تعالي إليّ وخذي ما تحتاجينه. سأشاركك طعامي بكل سرور."
+
+فرحت السنجابة كثيراً، وشكرت الشجرة من كل قلبها. عندما جاء الشتاء، وجدت السنجابة البندق في جذع الشجرة، وأكلت وشبعت، ولم تجع أبداً.
+
+وهكذا، كانت الشجرة تساعد كل حيوانات الغابة، وتعلمهم دروساً في الحياة. علمتهم أن القوة ليست في الحجم، وأن المشاركة تجعل الحياة أجمل، وأن الصداقة كنز لا يقدر بثمن.`,
+        questions: [
+            { q: 'أين كانت الشجرة الكبيرة؟', options: ['في المدينة', 'في قلب الغابة', 'على الجبل'], correct: 1, explanation: 'الشجرة كانت في قلب غابة خضراء جميلة.' },
+            { q: 'لماذا كان أرنوب حزيناً؟', options: ['لأنه جائع', 'لأنه صغير وضعيف', 'لأنه مريض'], correct: 1, explanation: 'أرنوب كان حزيناً لأنه يشعر أنه صغير وضعيف.' },
+            { q: 'كيف ساعدت الشجرة السنجابة؟', options: ['أعطتها ماءً', 'أعطتها بندقاً من جذعها', 'أخذتها للبيت'], correct: 1, explanation: 'الشجرة أعطت السنجابة بندقاً خزّنته في جذعها.' }
+        ]
+    },
+    {
+        id: 18, emoji: '🌈', title: 'قوس قزح والألوان الجميلة', desc: 'قصة عن الجمال والأمل بعد العاصفة', category: 'nature', age: '4', color1: '#a855f7', color2: '#ec4899',
+        text: `في يومٍ من أيام الشتاء، هطل المطر بغزارة على القرية الصغيرة. كان الأطفال في بيوتهم، يشاهدون المطر من النوافذ، ويتمنون لو يتوقف حتى يستطيعوا اللعب في الخارج.
+
+كانت هناك طفلة صغيرة اسمها "ليلى". كانت ليلى تحب المطر، لكنها كانت تحب أكثر ما يأتي بعده: قوس قزح! كانت ليلى تنتظر بفارغ الصبر أن يتوقف المطر، لتشاهد قوس قزح الجميل.
+
+أخيراً، توقف المطر. أشرقت الشمس من بين السحب، وبدأت الأشعة تنير الأرض المبللة. خرجت ليلى مسرعة إلى الحديقة، ونظرت إلى السماء. وهناك، رأت أجمل قوس قزح في حياتها!
+
+كان قوس قزح عظيماً، بألوانه السبعة: الأحمر، والبرتقالي، والأصفر، والأخضر، والأزرق، والنيلي، والبنفسجي. كان يمتد من طرف الأفق إلى الطرف الآخر، وكأنه جسر من الألوان يعبر السماء.
+
+صرخت ليلى من الفرح: "ما أجمل قوس قزح! أمي! أمي! تعالي شوفي!"
+
+جاءت الأم، ووقفت بجانب ليلى. قالت ليلى: "لماذا يظهر قوس قزح بعد المطر يا أمي؟"
+
+ابتسمت الأم وقالت: "قوس قزح يظهر عندما تمر أشعة الشمس من خلال قطرات المطر. كل قطرة مطر تعمل مثل موشور صغير، وتحلل ضوء الشمس إلى ألوانه السبعة. لهذا نرى قوس قزح."
+
+نظرت ليلى إلى قوس قزح، وقالت: "هذا سحر حقيقي!"
+
+قالت الأم: "ليس سحراً، بل جمال الطبيعة. لكن هناك درس جميل في قوس قزح. هل تعرفين ما هو؟"
+
+هزّت ليلى رأسها: "لا يا أمي."
+
+قالت الأم: "قوس قزح لا يظهر إلا بعد العاصفة. هذا يعني أن بعد كل صعوبة، يأتي الجمال. بعد كل حزن، يأتي الفرح. بعد كل ظلام، يأتي النور. هذا هو الأمل، يا ليلى."
+
+فكرت ليلى في كلام أمها. قالت: "إذن، قوس قزح هو رسالة من الله تقول لنا: لا تحزنوا، فالجمال قادم!"`,
+        questions: [
+            { q: 'ماذا كانت ليلى تحب أن ترى بعد المطر؟', options: ['الثلج', 'قوس قزح', 'الرياح'], correct: 1, explanation: 'ليلى كانت تحب مشاهدة قوس قزح بعد المطر.' },
+            { q: 'كم لوناً في قوس قزح؟', options: ['ثلاثة', 'خمسة', 'سبعة'], correct: 2, explanation: 'قوس قزح له سبعة ألوان: أحمر، برتقالي، أصفر، أخضر، أزرق، نيلي، بنفسجي.' },
+            { q: 'ما الدرس الذي تعلمته ليلى من قوس قزح؟', options: ['المطر مخيف', 'بعد كل صعوبة يأتي الجمال', 'قوس قزح خطير'], correct: 1, explanation: 'ليلى تعلمت أن بعد كل صعوبة يأتي الجمال والأمل.' }
+        ]
+    },
+    {
+        id: 19, emoji: '🐻', title: 'الدبدوب دبدوب والصديق الجديد', desc: 'قصة مؤثرة عن الصداقة والوفاء', category: 'friendship', age: '4', color1: '#92400e', color2: '#d97706',
+        text: `في غابةٍ كبيرةٍ جميلة، عاش دبدوب صغير اسمه "دبدوب". كان دبدوب وحيداً، ليس لديه أصدقاء. كان يجلس وحده تحت الشجرة كل يوم، يشاهد الحيوانات الأخرى تلعب وتضحك، ويتمنى لو كان لديه صديق واحد فقط.
+
+كان دبدوب طيب القلب، لكنه كان خجولاً جداً. لم يكن يعرف كيف يتحدث مع الآخرين، فكان يبقى صامتاً، ويخاف من أن يسخروا منه.
+
+في يومٍ من الأيام، كان دبدوب يجلس في مكانه المعتاد، عندما رأى أرنباً صغيراً يأتي نحوه. كان الأرنب يبدو حزيناً، وكان يمشي ببطء.
+
+توقف الأرنب أمام دبدوب، وقال بصوت منخفض: "مرحباً. أنا أرنوب. هل يمكنني الجلوس معك؟"
+
+فرح دبدوب كثيراً، لكنه حاول أن يبدو هادئاً. قال: "نعم، بالطبع! تفضل بالجلوس."
+
+جلس أرنوب بجانب دبدوب، وبقيا صامتين لفترة. كان كل واحد منهما يريد أن يتحدث، لكنه لا يعرف ماذا يقول. أخيراً، كسر أرنوب الصمت وقال: "أنا حزين لأن أصدقائي تركوني. قالوا إنني بطيء جداً في اللعب."
+
+شعر دبدوب بالحزن على أرنوب. قال: "أنا أيضاً وحيد. ليس لدي أصدقاء. لا أعرف لماذا، ربما لأنني خجول."
+
+نظر أرنوب إلى دبدوب، وقال: "أنت لست خجولاً! أنت لطيف جداً!"
+
+ابتسم دبدوب، وقال: "شكراً لك. أنت أيضاً لطيف!"
+
+منذ ذلك اليوم، أصبح دبدوب وأرنوب صديقين مقربين. كانا يلعبان معاً كل يوم، ويذهبان معاً إلى النهر لشرب الماء، ويتشاركان طعامهما، ويحكيان لبعضهما كل شيء.
+
+في يومٍ من الأيام، مرض أرنوب. لم يستطع الخروج من جحره. جاء دبدوب مسرعاً، وجلس بجانبه، وقال: "لا تخف يا صديقي، سأعتني بك!"
+
+أحضر دبدوب الماء والطعام لأرنوب، ودفأه بجسمه الكبير. بقي بجانبه ثلاثة أيام كاملة، حتى شُفي أرنوب تماماً.
+
+قال أرنوب والدموع في عينيه: "شكراً لك يا دبدوب. أنت أفضل صديق في العالم!"`,
+        questions: [
+            { q: 'لماذا كان دبدوب وحيداً؟', options: ['لأنه غاضب', 'لأنه خجول جداً', 'لأنه مريض'], correct: 1, explanation: 'دبدوب كان خجولاً جداً ولم يعرف كيف يتحدث مع الآخرين.' },
+            { q: 'من جاء ليجلس مع دبدوب؟', options: ['أرنب اسمه أرنوب', 'ثعلب', 'سنجاب'], correct: 0, explanation: 'أرنوب الأرنب جاء ليجلس مع دبدوب.' },
+            { q: 'ماذا فعل دبدوب عندما مرض أرنوب؟', options: ['تركه', 'بقي بجانبه واعتنی به', 'ذهب للعب'], correct: 1, explanation: 'دبدوب بقي بجانب أرنوب ثلاثة أيام حتى شُفي.' }
+        ]
+    },
+    {
+        id: 20, emoji: '🐦', title: 'العصفور زقزوق والسمكة صديقة', desc: 'قصة جميلة عن الصداقة بين المختلفين', category: 'friendship', age: '4', color1: '#0ea5e9', color2: '#38bdf8',
+        text: `على ضفاف نهرٍ جميل، كانت تعيش سمكة صغيرة اسمها "صديقة". كانت صديقة سمكة ذهبية جميلة، تسبح في النهر، وتستمتع بجمال الماء والطبيعة.
+
+في نفس المكان، كان يعيش عصفور صغير اسمه "زقزوق". كان زقزوق عصفوراً صغيراً جميلاً، بألوان زاهية، وكان يغني أجمل الأغاني. كان يقف على غصن شجرة قريبة من النهر، ويغني كل صباح.
+
+في يومٍ من الأيام، سمعت صديقة غناء زقزوق، فأعجبها الصوت كثيراً. قالت: "ما أجمل هذا الغناء! من هذا الذي يغني؟"
+
+رفعت رأسها من الماء، ورأت زقزوق على الشجرة. قالت: "مرحباً! أنا صديقة السمكة. ما اسمك؟"
+
+نظر زقزوق إليها بدهشة، وقال: "أنا زقزوق العصفور. كيف تتحدثين معي؟ أنتِ في الماء، وأنا في الهواء!"
+
+ضحكت صديقة وقالت: "لا يهم أين نكون. الصداقة لا تعرف الحدود. هل يمكن أن نكون أصدقاء؟"
+
+فكر زقزوق قليلاً، ثم قال: "لكننا مختلفان تماماً! أنتِ تسبحين في الماء، وأنا أطير في السماء. كيف يمكن أن نكون أصدقاء؟"
+
+قالت صديقة: "الاختلاف لا يمنع الصداقة. يمكننا أن نتحدث كل يوم عندما تأتي إلى الشجرة، ويمكنك أن تغني لي، وأنا سأحكي لك عن عالم الماء الجميل."
+
+أعجب زقزوق بالفكرة، وقال: "حسناً! لنجرب!"
+
+وهكذا، بدأت صداقة غريبة وجميلة بين العصفور والسمكة. كل صباح، كان زقزوق يأتي إلى الشجرة، ويغني أجمل الأغاني، وصديقة تسمع وتستمتع. ثم كانت صديقة تحكي له عن أسرار النهر، وعن الأسماك الملونة، والمرجان الجميل في القاع.
+
+في يومٍ من الأيام، تعطل جناح زقزوق! كان يطير، فاصطدم بغصن شجرة، وتعطل جناحه. لم يستطع الطيران بعد الآن، وسقط على الأرض.
+
+صرخ زقزوق: "ساعدوني! ساعدوني! لا أستطيع الطيران!"
+
+سمعت صديقة صراخه من النهر. كانت قلقة جداً، لكنها لا تستطيع الخروج من الماء لمساعدته. فكرت بسرعة، ثم صرخت بأعلى صوتها: "أيها الحيوانات! ساعدوا زقزوق! لقد تعطل جناحه!"
+
+سمعت الحيوانات نداء صديقة، فجاءت مسرعة. وجدوا زقزوق على الأرض، يعاني من الألم. حمله الأرنب بحنان، وأخذه إلى الطبيب البيطري، الذي عالج جناحه.`,
+        questions: [
+            { q: 'أين كانت تعيش السمكة صديقة؟', options: ['في البحر', 'في النهر', 'في البركة'], correct: 1, explanation: 'صديقة كانت تعيش في النهر.' },
+            { q: 'ماذا حدث لزقزوق؟', options: ['ضاع', 'تعطل جناحه', 'جاع'], correct: 1, explanation: 'زقزوق اصطدم بغصن وتعطل جناحه.' },
+            { q: 'كيف ساعدت صديقة زقزوق رغم أنها في الماء؟', options: ['لم تساعده', 'صرخت تنادي الحيوانات لمساعدته', 'أخرجته من الماء'], correct: 1, explanation: 'صديقة صرخت ونادت الحيوانات لمساعدة زقزوق.' }
+        ]
+    }
+];
+
+const CATEGORIES = {
+    all: { name: 'جميع القصص', icon: 'fa-book' },
+    cars: { name: 'السيارات 🚗', icon: 'fa-car' },
+    courage: { name: 'الشجاعة', icon: 'fa-shield-alt' },
+    patience: { name: 'الصبر', icon: 'fa-hourglass-half' },
+    honesty: { name: 'الصدق', icon: 'fa-check-circle' },
+    teamwork: { name: 'التعاون', icon: 'fa-users' },
+    compassion: { name: 'الرحمة', icon: 'fa-hand-holding-heart' },
+    family: { name: 'العائلة 👨‍👩‍👧', icon: 'fa-home' },
+    nature: { name: 'الطبيعة 🌳', icon: 'fa-leaf' },
+    friendship: { name: 'الصداقة', icon: 'fa-user-friends' }
+};
+
+// ============================================================
+// 3. QUIZ
+// ============================================================
+const Quiz = {
+    currentStory: null, currentQuestionIndex: 0, correctAnswers: 0, totalQuestions: 0, answered: false,
+    init() { this.bindEvents(); },
+    bindEvents() {
+        document.getElementById('closeQuizBtn')?.addEventListener('click', () => this.close());
+        document.getElementById('closeResultBtn')?.addEventListener('click', () => this.closeResult());
+        document.getElementById('quizModal')?.addEventListener('click', (e) => { if (e.target.id === 'quizModal') this.close(); });
+        document.getElementById('quizResultModal')?.addEventListener('click', (e) => { if (e.target.id === 'quizResultModal') this.closeResult(); });
+    },
+    start(story) {
+        if (!story.questions || story.questions.length === 0) { showToast('لا توجد أسئلة لهذه القصة', 'error'); return; }
+        this.currentStory = story; this.currentQuestionIndex = 0; this.correctAnswers = 0; this.totalQuestions = story.questions.length; this.answered = false;
+        const totalEl = document.getElementById('totalQuestions'); if (totalEl) totalEl.textContent = this.totalQuestions;
+        document.getElementById('quizModal')?.classList.add('active'); document.body.classList.add('modal-open');
+        this.renderQuestion();
+    },
+    renderQuestion() {
+        const story = this.currentStory; const q = story.questions[this.currentQuestionIndex];
+        if (!q) return this.showResult();
+        this.answered = false;
+        const progress = ((this.currentQuestionIndex) / this.totalQuestions) * 100;
+        document.getElementById('quizProgressBar').style.width = progress + '%';
+        document.getElementById('currentQuestion').textContent = this.currentQuestionIndex + 1;
+        document.getElementById('quizBody').innerHTML = `
+            <div class="quiz-question-icon">🤔</div>
+            <h3 class="quiz-question-text">${q.q}</h3>
+            <div class="quiz-options">
+                ${q.options.map((opt, i) => `<button class="quiz-option" data-index="${i}" type="button"><span class="option-letter">${['أ', 'ب', 'ج', 'د'][i]}</span><span class="option-text">${opt}</span></button>`).join('')}
+            </div>
+            <div class="quiz-feedback" id="quizFeedback"></div>
+        `;
+        document.querySelectorAll('.quiz-option').forEach(btn => btn.addEventListener('click', () => this.handleAnswer(parseInt(btn.dataset.index))));
+    },
+    handleAnswer(selectedIndex) {
+        if (this.answered) return; this.answered = true;
+        const q = this.currentStory.questions[this.currentQuestionIndex]; const isCorrect = selectedIndex === q.correct;
+        if (isCorrect) this.correctAnswers++;
+        document.querySelectorAll('.quiz-option').forEach((opt, i) => {
+            opt.disabled = true; if (i === q.correct) opt.classList.add('correct'); if (i === selectedIndex && !isCorrect) opt.classList.add('wrong');
+        });
+        const feedback = document.getElementById('quizFeedback');
+        if (feedback) {
+            feedback.className = 'quiz-feedback show ' + (isCorrect ? 'correct' : 'wrong');
+            feedback.innerHTML = `<div class="feedback-icon">${isCorrect ? '✅' : '❌'}</div><div class="feedback-text"><strong>${isCorrect ? 'إجابة صحيحة!' : 'إجابة خاطئة'}</strong><p>${q.explanation}</p></div>`;
+        }
+        this.playSound(isCorrect ? 'correct' : 'wrong');
+        setTimeout(() => {
+            this.currentQuestionIndex++;
+            if (this.currentQuestionIndex < this.totalQuestions) { this.renderQuestion(); } else { this.showResult(); }
+        }, 2000);
+    },
+    showResult() {
+        document.getElementById('quizModal')?.classList.remove('active'); document.getElementById('quizResultModal')?.classList.add('active');
+        const percentage = (this.correctAnswers / this.totalQuestions) * 100;
+        let emoji, title, message;
+        if (percentage === 100) { emoji = '🏆'; title = 'ممتاز!'; message = 'أنت بطل! أجبت على كل الأسئلة بشكل صحيح!'; }
+        else if (percentage >= 66) { emoji = '🌟'; title = 'رائع!'; message = 'أداء رائع! استمر في القراءة والاستماع!'; }
+        else if (percentage >= 33) { emoji = '👍'; title = 'جيد!'; message = 'محاولة جيدة! اقرأ القصة مرة أخرى وحاول مجدداً!'; }
+        else { emoji = '💪'; title = 'لا بأس!'; message = 'لا تقلق! حاول مرة أخرى بعد قراءة القصة!'; }
+        document.getElementById('resultEmoji').textContent = emoji; document.getElementById('resultTitle').textContent = title; document.getElementById('resultMessage').textContent = message;
+        document.getElementById('resultScore').textContent = this.correctAnswers; document.getElementById('resultTotal').textContent = this.totalQuestions;
+        const starThreshold = Math.ceil(this.totalQuestions / 3);
+        for (let i = 1; i <= 3; i++) { const star = document.getElementById(`resultStar${i}`); if (star) star.classList.toggle('earned', this.correctAnswers >= i * starThreshold); }
+        if (typeof Progress !== 'undefined' && Progress.addStars) {
+            const starsEarned = this.correctAnswers * 2; Progress.addStars(starsEarned, `أسئلة ${this.currentStory.title}`);
+            Progress.recordQuiz(this.currentStory.id, this.correctAnswers, this.totalQuestions);
+            if (this.correctAnswers === this.totalQuestions) Progress.markCompleted(this.currentStory.id);
+        }
+        this.playSound('win'); this.confetti();
+    },
+    close() { document.getElementById('quizModal')?.classList.remove('active'); document.body.classList.remove('modal-open'); },
+    closeResult() { document.getElementById('quizResultModal')?.classList.remove('active'); document.body.classList.remove('modal-open'); this.currentStory = null; },
+    playSound(type) {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return; const ctx = new AudioCtx();
+            if (type === 'correct' || type === 'win') {
+                const notes = type === 'win' ? [523, 659, 784, 1047] : [523, 659];
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.connect(gain); gain.connect(ctx.destination);
+                    osc.frequency.value = freq; osc.type = 'sine'; gain.gain.setValueAtTime(0, ctx.currentTime + i * 0.15); gain.gain.linearRampToValueAtTime(0.3, ctx.currentTime + i * 0.15 + 0.05); gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + i * 0.15 + 0.3);
+                    osc.start(ctx.currentTime + i * 0.15); osc.stop(ctx.currentTime + i * 0.15 + 0.3);
+                });
+            } else {
+                const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.connect(gain); gain.connect(ctx.destination);
+                osc.frequency.value = 200; osc.type = 'sawtooth'; gain.gain.setValueAtTime(0.2, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                osc.start(); osc.stop(ctx.currentTime + 0.3);
+            }
+        } catch (e) {}
+    },
+    confetti() {
+        const container = document.getElementById('quizResultModal'); if (!container) return;
+        for (let i = 0; i < 30; i++) {
+            const conf = document.createElement('div'); conf.className = 'confetti'; conf.style.left = Math.random() * 100 + '%'; conf.style.animationDelay = Math.random() * 0.5 + 's'; conf.style.background = ['#6366f1', '#ec4899', '#f59e0b', '#10b981', '#ef4444'][Math.floor(Math.random() * 5)];
+            container.appendChild(conf); setTimeout(() => conf.remove(), 3000);
+        }
+    }
+};
+
+// ============================================================
+// 4. PARENT & PROGRESS
+// ============================================================
+const Progress = {
+    KEY: 'hikayat_progress_v2', PIN_KEY: 'hikayat_parent_pin', data: null,
+    init() { this.load(); },
+    load() {
+        const saved = Storage.load(this.KEY, null);
+        this.data = saved || { stars: 0, completed: [], favorites: [], recent: [], quizzes: {}, badges: [], totalReadTime: 0, weeklyActivity: {}, starsHistory: [] };
+        if (!this.data.completed) this.data.completed = []; if (!this.data.favorites) this.data.favorites = []; if (!this.data.recent) this.data.recent = []; if (!this.data.quizzes) this.data.quizzes = {}; if (!this.data.badges) this.data.badges = []; if (!this.data.weeklyActivity) this.data.weeklyActivity = {}; if (!this.data.starsHistory) this.data.starsHistory = []; if (typeof this.data.stars !== 'number') this.data.stars = 0; if (typeof this.data.totalReadTime !== 'number') this.data.totalReadTime = 0;
+        return this.data;
+    },
+    save() { Storage.save(this.KEY, this.data); this.updateUI(); },
+    addStars(count, reason = '') { this.data.stars += count; this.data.starsHistory.push({ count, reason, date: new Date().toISOString() }); this.checkBadges(); this.save(); },
+    markCompleted(storyId) { if (!this.data.completed.includes(storyId)) { this.data.completed.push(storyId); this.addStars(5, 'إكمال قصة'); this.save(); } },
+    recordQuiz(storyId, correct, total) { if (!this.data.quizzes[storyId]) this.data.quizzes[storyId] = []; this.data.quizzes[storyId].push({ correct, total, date: new Date().toISOString() }); this.trackWeeklyActivity(); this.save(); },
+    trackWeeklyActivity() { const today = new Date().toISOString().split('T')[0]; if (!this.data.weeklyActivity[today]) this.data.weeklyActivity[today] = 0; this.data.weeklyActivity[today]++; },
+    getTotalAccuracy() { let correct = 0, total = 0; Object.values(this.data.quizzes).forEach(attempts => { attempts.forEach(a => { correct += a.correct; total += a.total; }); }); return total > 0 ? Math.round((correct / total) * 100) : 0; },
+    checkBadges() {
+        const badges = [
+            { id: 'first_story', name: 'البداية', check: () => this.data.completed.length >= 1 },
+            { id: 'five_stories', name: 'قارئ صغير', check: () => this.data.completed.length >= 5 },
+            { id: 'ten_stories', name: 'قارئ ماهر', check: () => this.data.completed.length >= 10 },
+            { id: 'fifteen_stories', name: 'ملك الحكايات', check: () => this.data.completed.length >= 15 },
+            { id: 'quiz_master', name: 'بطل الأسئلة', check: () => this.getTotalCorrect() >= 10 },
+            { id: 'star_collector', name: 'جامع النجوم', check: () => this.data.stars >= 50 },
+            { id: 'perfect', name: 'الكمال', check: () => Object.values(this.data.quizzes).some(a => a.some(x => x.correct === x.total)) },
+            { id: 'reader_streak', name: 'المثابر', check: () => this.hasStreak(3) }
+        ];
+        badges.forEach(badge => { if (!this.data.badges.includes(badge.id) && badge.check()) { this.data.badges.push(badge.id); showToast(`🏆 حصلت على شارة: ${badge.name}!`, 'success'); } });
+    },
+    getTotalCorrect() { let total = 0; Object.values(this.data.quizzes).forEach(attempts => { attempts.forEach(a => total += a.correct); }); return total; },
+    hasStreak(days) { const dates = Object.keys(this.data.weeklyActivity).sort().reverse(); if (dates.length < days) return false; let streak = 1; for (let i = 0; i < dates.length - 1; i++) { const d1 = new Date(dates[i]); const d2 = new Date(dates[i + 1]); const diff = (d1 - d2) / (1000 * 60 * 60 * 24); if (Math.round(diff) === 1) { streak++; if (streak >= days) return true; } else break; } return false; },
+    updateUI() { ['starsCount', 'statStars'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = this.data.stars; }); const completedEl = document.getElementById('statCompleted'); if (completedEl) completedEl.textContent = this.data.completed.length; const badgesEl = document.getElementById('statBadges'); if (badgesEl) badgesEl.textContent = this.data.badges.length; },
+    getPin() { return Storage.load(this.PIN_KEY, '1234'); }, setPin(pin) { Storage.save(this.PIN_KEY, pin); }
+};
+
+const ParentDashboard = {
+    unlocked: false,
+    init() { this.bindEvents(); },
+    bindEvents() {
+        document.getElementById('parentBtn')?.addEventListener('click', () => this.open());
+        document.getElementById('closeParentBtn')?.addEventListener('click', () => this.close());
+        document.getElementById('parentModal')?.addEventListener('click', (e) => { if (e.target.id === 'parentModal') this.close(); });
+        document.querySelectorAll('.pin-digit').forEach(input => {
+            input.addEventListener('input', (e) => { if (e.target.value && parseInt(e.target.dataset.index) < 3) document.querySelector(`.pin-digit[data-index="${parseInt(e.target.dataset.index) + 1}"]`)?.focus(); this.checkPin(); });
+            input.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !e.target.value && parseInt(e.target.dataset.index) > 0) document.querySelector(`.pin-digit[data-index="${parseInt(e.target.dataset.index) - 1}"]`)?.focus(); });
+        });
+        document.getElementById('exportReportBtn')?.addEventListener('click', () => this.exportReport());
+        document.getElementById('changePinBtn')?.addEventListener('click', () => { const newPin = document.getElementById('newPin')?.value; if (newPin && /^\d{4}$/.test(newPin)) { Progress.setPin(newPin); showToast('✅ تم تغيير الرمز السري'); document.getElementById('newPin').value = ''; } else { showToast('⚠️ الرمز يجب أن يكون 4 أرقام', 'error'); } });
+        document.getElementById('resetProgressBtn')?.addEventListener('click', () => { if (confirm('هل أنت متأكد من إعادة تعيين كل التقدم؟')) { Progress.data = { stars: 0, completed: [], favorites: [], recent: [], quizzes: {}, badges: [], totalReadTime: 0, weeklyActivity: {}, starsHistory: [] }; Progress.save(); if (typeof state !== 'undefined' && state.favorites) { state.favorites.clear(); Storage.save(STORAGE_KEYS.FAVORITES, []); } this.renderDashboard(); showToast('تم إعادة تعيين التقدم'); } });
+    },
+    open() { document.getElementById('parentModal').classList.add('active'); document.body.classList.add('modal-open'); if (this.unlocked) this.showDashboard(); else { document.getElementById('pinSection').style.display = 'block'; document.getElementById('parentDashboard').style.display = 'none'; document.getElementById('pinError').textContent = ''; document.querySelectorAll('.pin-digit').forEach(i => i.value = ''); setTimeout(() => document.querySelector('.pin-digit')?.focus(), 100); } },
+    close() { document.getElementById('parentModal')?.classList.remove('active'); document.body.classList.remove('modal-open'); document.querySelectorAll('.pin-digit').forEach(i => i.value = ''); document.getElementById('pinError').textContent = ''; },
+    checkPin() { const digits = Array.from(document.querySelectorAll('.pin-digit')).map(i => i.value).join(''); if (digits.length === 4) { if (digits === Progress.getPin()) { this.unlocked = true; document.getElementById('pinError').textContent = ''; this.showDashboard(); } else { document.getElementById('pinError').textContent = '❌ رمز خاطئ، حاول مرة أخرى'; document.querySelectorAll('.pin-digit').forEach(i => i.value = ''); document.querySelector('.pin-digit')?.focus(); } } },
+    showDashboard() { document.getElementById('pinSection').style.display = 'none'; document.getElementById('parentDashboard').style.display = 'block'; this.renderDashboard(); },
+    renderDashboard() {
+        const data = Progress.data; const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setText('pStatCompleted', data.completed.length); setText('pStatStars', data.stars); setText('pStatTime', Math.round(data.totalReadTime || 0) + 'د'); setText('pStatAccuracy', Progress.getTotalAccuracy() + '%');
+        this.renderWeeklyChart(); this.renderFavorites(); this.renderRecent();
+    },
+    renderWeeklyChart() {
+        const chart = document.getElementById('weeklyChart'); if (!chart) return;
+        const days = []; for (let i = 6; i >= 0; i--) { const date = new Date(); date.setDate(date.getDate() - i); days.push(date); }
+        const dayNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+        const values = days.map(d => Progress.data.weeklyActivity[d.toISOString().split('T')[0]] || 0); const maxValue = Math.max(...values, 1);
+        chart.innerHTML = days.map((date, i) => { const value = values[i]; const height = (value / maxValue) * 100; const isToday = date.toDateString() === new Date().toDateString(); return `<div class="chart-day ${isToday ? 'today' : ''}"><div class="chart-bar-container"><div class="chart-bar" style="height: ${Math.max(height, 4)}%">${value > 0 ? `<span class="chart-value">${value}</span>` : ''}</div></div><span class="chart-label">${dayNames[date.getDay()]}</span></div>`; }).join('');
+    },
+    renderFavorites() { const container = document.getElementById('parentFavorites'); if (!container) return; const favorites = STORIES_DATA.filter(s => Progress.data.favorites.includes(s.id)); if (favorites.length === 0) { container.innerHTML = '<p class="empty-msg">لا توجد قصص مفضلة بعد</p>'; return; } container.innerHTML = favorites.map(s => `<div class="parent-list-item"><span class="parent-item-emoji">${s.emoji}</span><div class="parent-item-info"><strong>${s.title}</strong><span>${s.desc}</span></div></div>`).join(''); },
+    renderRecent() { const container = document.getElementById('parentRecent'); if (!container) return; const recent = Progress.data.recent.slice(0, 5).map(id => STORIES_DATA.find(s => s.id === id)).filter(Boolean); if (recent.length === 0) { container.innerHTML = '<p class="empty-msg">لا توجد قصص مقروءة بعد</p>'; return; } container.innerHTML = recent.map(s => `<div class="parent-list-item"><span class="parent-item-emoji">${s.emoji}</span><div class="parent-item-info"><strong>${s.title}</strong><span>${s.desc}</span></div></div>`).join(''); },
+    exportReport() {
+        const data = Progress.data;
+        const report = `تقرير تقدم الطفل - حكاياتي\nالتاريخ: ${new Date().toLocaleDateString('ar-SA')}\n\n📊 الإحصائيات:\n- القصص المكتملة: ${data.completed.length}\n- النجوم: ${data.stars}\n- الشارات: ${data.badges.length}\n- دقة الإجابات: ${Progress.getTotalAccuracy()}%\n\n📚 القصص المكتملة:\n${data.completed.map(id => STORIES_DATA.find(s => s.id === id)?.title).filter(Boolean).join('\n')}\n\n🏆 الشارات: ${data.badges.join(', ') || 'لا توجد'}\n❤️ المفضلة: ${data.favorites.length} قصة`;
+        const blob = new Blob([report], { type: 'text/plain;charset=utf-8' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `hikayat-report-${new Date().toISOString().split('T')[0]}.txt`; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); showToast('📄 تم تصدير التقرير');
+    }
+};
+
+// ============================================================
+// 5. APP (State & Logic)
+// ============================================================
+const state = { currentFilter: 'all', currentCategory: null, searchQuery: '', currentStory: null, currentView: 'grid', isSpeaking: false, favorites: new Set(), recent: [], speechSpeed: 0.85 };
+
+let toastTimer = null;
+function showToast(message, type = 'success') { const toast = document.getElementById('toast'); if (!toast) return; clearTimeout(toastTimer); toast.textContent = message; toast.className = 'toast show ' + type; toastTimer = setTimeout(() => toast.classList.remove('show'), 2500); }
+
+function loadState() { state.favorites = new Set(Storage.load(STORAGE_KEYS.FAVORITES, [])); state.recent = Storage.load(STORAGE_KEYS.RECENT, []); state.speechSpeed = parseFloat(Storage.load(STORAGE_KEYS.SPEECH_SPEED, 0.85)); state.currentView = Storage.load(STORAGE_KEYS.VIEW_MODE, 'grid'); if (Storage.load(STORAGE_KEYS.THEME, 'light') === 'dark') document.body.classList.add('dark-mode'); updateThemeIcon(); }
+function saveFavorites() { Storage.save(STORAGE_KEYS.FAVORITES, Array.from(state.favorites)); updateCounts(); }
+function saveRecent() { Storage.save(STORAGE_KEYS.RECENT, state.recent); updateCounts(); }
+
+function toggleDarkMode() { document.body.classList.toggle('dark-mode'); Storage.save(STORAGE_KEYS.THEME, document.body.classList.contains('dark-mode') ? 'dark' : 'light'); updateThemeIcon(); }
+function updateThemeIcon() { const icon = document.getElementById('themeIcon'); if (icon) icon.className = document.body.classList.contains('dark-mode') ? 'fas fa-sun' : 'fas fa-moon'; }
+function toggleSidebar() { document.getElementById('sidebar')?.classList.toggle('open'); document.getElementById('overlay')?.classList.toggle('active'); }
+function closeSidebar() { document.getElementById('sidebar')?.classList.remove('open'); document.getElementById('overlay')?.classList.remove('active'); }
+function setView(view) { state.currentView = view; Storage.save(STORAGE_KEYS.VIEW_MODE, view); document.getElementById('storiesGrid')?.classList.toggle('list-view', view === 'list'); document.querySelectorAll('.view-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.view === view)); }
+
+function getFilteredStories() {
+    let stories = [...STORIES_DATA];
+    if (state.currentFilter === 'favorites') stories = stories.filter(s => state.favorites.has(s.id));
+    else if (state.currentFilter === 'recent') stories = state.recent.map(id => STORIES_DATA.find(s => s.id === id)).filter(Boolean);
+    else if (state.currentFilter === 'completed') stories = stories.filter(s => Progress.data.completed.includes(s.id));
+    if (state.currentCategory) stories = stories.filter(s => s.category === state.currentCategory);
+    if (state.searchQuery) { const q = state.searchQuery.toLowerCase(); stories = stories.filter(s => s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q)); }
+    return stories;
+}
+
+function renderStories() {
+    const grid = document.getElementById('storiesGrid'); if (!grid) return; const stories = getFilteredStories();
+    if (stories.length === 0) { grid.innerHTML = `<div class="empty-state"><i class="fas fa-search"></i><h3>لا توجد قصص مطابقة</h3><p>جرب البحث بكلمات أخرى أو تغيير التصفية</p></div>`; return; }
+    grid.innerHTML = stories.map(story => {
+        const isCompleted = Progress.data.completed.includes(story.id); const isFav = state.favorites.has(story.id);
+        const illustration = getIllustration(story.emoji, story.color1, story.color2);
+        return `<div class="story-card ${isCompleted ? 'completed' : ''}" data-story-id="${story.id}"><div class="story-cover" style="background: linear-gradient(135deg, ${story.color1 || '#ffeaa7'}, ${story.color2 || '#fdcb6e'});"><div class="story-illustration">${illustration}</div>${isCompleted ? '<span class="story-completed-badge"><i class="fas fa-check"></i></span>' : ''}<button class="story-fav ${isFav ? 'active' : ''}" data-fav-id="${story.id}" type="button"><i class="fa${isFav ? 's' : 'r'} fa-heart"></i></button></div><div class="story-info"><h3 class="story-title">${story.title}</h3><p class="story-desc">${story.desc}</p><div class="story-meta"><span class="story-tag">${CATEGORIES[story.category]?.name || 'عام'}</span><span class="story-age">${story.age} سنوات</span></div></div></div>`;
+    }).join('');
+}
+
+function filterStories(filter) {
+    state.currentFilter = filter; state.currentCategory = null;
+    document.querySelectorAll('.sidebar-item').forEach(item => item.classList.toggle('active', item.dataset.filter === filter));
+    document.querySelectorAll('.filter-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.filter === filter));
+    let title = 'جميع القصص'; if (filter === 'favorites') title = 'المفضلة'; else if (filter === 'recent') title = 'قرأتها مؤخراً'; else if (filter === 'completed') title = 'قصص مكتملة';
+    const titleEl = document.getElementById('sectionTitle'); if (titleEl) titleEl.textContent = title;
+    renderStories(); if (window.innerWidth <= 768) closeSidebar();
+}
+
+function selectCategory(key) {
+    state.currentCategory = key; state.currentFilter = 'all';
+    document.querySelectorAll('.sidebar-item').forEach(item => item.classList.toggle('active', item.dataset.category === key));
+    document.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
+    const titleEl = document.getElementById('sectionTitle'); if (titleEl) titleEl.textContent = CATEGORIES[key]?.name || 'القصص';
+    renderStories(); if (window.innerWidth <= 768) closeSidebar();
+}
+
+function resetFilters() {
+    state.currentFilter = 'all'; state.currentCategory = null; state.searchQuery = '';
+    const searchEl = document.getElementById('searchInput'); if (searchEl) searchEl.value = '';
+    const titleEl = document.getElementById('sectionTitle'); if (titleEl) titleEl.textContent = 'جميع القصص';
+    document.querySelectorAll('.sidebar-item').forEach(item => item.classList.toggle('active', item.dataset.filter === 'all'));
+    document.querySelectorAll('.filter-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.filter === 'all'));
+    renderStories();
+}
+
+function searchStories() { state.searchQuery = document.getElementById('searchInput')?.value.trim() || ''; renderStories(); }
+function readRandomStory() { const stories = getFilteredStories(); if (stories.length === 0) { showToast('لا توجد قصص متاحة', 'error'); return; } openStory(stories[Math.floor(Math.random() * stories.length)].id); }
+
+function openStory(id) {
+    const story = STORIES_DATA.find(s => s.id === id); if (!story) return;
+    state.currentStory = story; state.recent = [id, ...state.recent.filter(x => x !== id)].slice(0, 20); saveRecent();
+    if (Progress?.data) { Progress.data.recent = state.recent; Progress.save(); }
+    document.getElementById('modalEmoji').textContent = story.emoji; document.getElementById('modalTitle').textContent = story.title;
+    document.getElementById('modalIllustration').innerHTML = getIllustration(story.emoji, story.color1, story.color2);
+    document.getElementById('modalMeta').innerHTML = `<span class="story-tag">${CATEGORIES[story.category]?.name || 'عام'}</span><span class="story-age">${story.age} سنوات</span>`;
+    document.getElementById('modalText').innerHTML = story.text.split('\n\n').map(p => `<p>${p}</p>`).join('');
+    updateModalFavoriteButton();
+    const speakBtn = document.getElementById('speakBtn'); if (speakBtn) { speakBtn.innerHTML = '<i class="fas fa-volume-up"></i> اقرأ لي القصة'; speakBtn.classList.remove('speaking'); }
+    state.isSpeaking = false; document.getElementById('speechSpeed').value = state.speechSpeed;
+    document.getElementById('storyModal').classList.add('active'); document.body.classList.add('modal-open');
+}
+
+function closeStory() { if (window.speechSynthesis) window.speechSynthesis.cancel(); state.isSpeaking = false; document.getElementById('storyModal')?.classList.remove('active'); document.body.classList.remove('modal-open'); state.currentStory = null; }
+function updateModalFavoriteButton() { if (!state.currentStory) return; const btn = document.getElementById('favBtn'); if (!btn) return; const isFav = state.favorites.has(state.currentStory.id); btn.innerHTML = `<i class="fa${isFav ? 's' : 'r'} fa-heart"></i> ${isFav ? 'في المفضلة' : 'أضف للمفضلة'}`; }
+function toggleFavoriteFromModal() { if (!state.currentStory) return; toggleFavorite(state.currentStory.id); updateModalFavoriteButton(); }
+
+function toggleFavorite(id) {
+    if (state.favorites.has(id)) { state.favorites.delete(id); showToast('تمت الإزالة من المفضلة'); }
+    else { state.favorites.add(id); showToast('تمت الإضافة إلى المفضلة ❤️'); if (typeof Progress !== 'undefined' && Progress.addStars) Progress.addStars(1, 'إضافة للمفضلة'); }
+    saveFavorites(); if (Progress?.data) { Progress.data.favorites = Array.from(state.favorites); Progress.save(); }
+    renderStories(); updateModalFavoriteButton();
+}
+
+function toggleSpeech() {
+    const speakBtn = document.getElementById('speakBtn'); if (!speakBtn) return;
+    if (state.isSpeaking) { if (window.speechSynthesis) window.speechSynthesis.cancel(); state.isSpeaking = false; speakBtn.innerHTML = '<i class="fas fa-volume-up"></i> اقرأ لي القصة'; speakBtn.classList.remove('speaking'); return; }
+    if (!state.currentStory) return;
+    const utterance = new SpeechSynthesisUtterance(state.currentStory.text); utterance.lang = 'ar-SA'; utterance.rate = state.speechSpeed; utterance.pitch = 1.1;
+    const voices = window.speechSynthesis.getVoices(); const arabicVoice = voices.find(v => v.lang.startsWith('ar')); if (arabicVoice) utterance.voice = arabicVoice;
+    utterance.onend = () => { state.isSpeaking = false; speakBtn.innerHTML = '<i class="fas fa-volume-up"></i> اقرأ لي القصة'; speakBtn.classList.remove('speaking'); };
+    utterance.onerror = () => { state.isSpeaking = false; speakBtn.innerHTML = '<i class="fas fa-volume-up"></i> اقرأ لي القصة'; speakBtn.classList.remove('speaking'); showToast('تعذر تشغيل الصوت', 'error'); };
+    window.speechSynthesis.speak(utterance); state.isSpeaking = true; speakBtn.innerHTML = '<i class="fas fa-stop"></i> إيقاف القراءة'; speakBtn.classList.add('speaking');
+}
+
+function updateSpeechSpeed() { const speedEl = document.getElementById('speechSpeed'); if (!speedEl) return; state.speechSpeed = parseFloat(speedEl.value); Storage.save(STORAGE_KEYS.SPEECH_SPEED, state.speechSpeed); if (state.isSpeaking) { window.speechSynthesis.cancel(); state.isSpeaking = false; toggleSpeech(); } }
+function updateCounts() { const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; }; setText('countAll', STORIES_DATA.length); setText('countFav', state.favorites.size); setText('countRecent', state.recent.length); setText('favBadge', state.favorites.size); }
+
+function renderCategories() {
+    const menu = document.getElementById('categoriesMenu'); if (!menu) return;
+    const counts = {}; STORIES_DATA.forEach(s => { counts[s.category] = (counts[s.category] || 0) + 1; });
+    menu.innerHTML = Object.entries(CATEGORIES).filter(([key]) => key !== 'all' && counts[key]).map(([key, cat]) => `<li class="sidebar-item" data-category="${key}"><i class="fas ${cat.icon}"></i><span>${cat.name}</span><span class="count">${counts[key] || 0}</span></li>`).join('');
+}
+
+function openBadges() {
+    const modal = document.getElementById('badgesModal'); const grid = document.getElementById('badgesGrid'); if (!modal || !grid) return;
+    const allBadges = [ { id: 'first_story', name: 'البداية', icon: '🌱', desc: 'اقرأ قصتك الأولى' }, { id: 'five_stories', name: 'قارئ صغير', icon: '📚', desc: 'اقرأ 5 قصص' }, { id: 'ten_stories', name: 'قارئ ماهر', icon: '🏅', desc: 'اقرأ 10 قصص' }, { id: 'fifteen_stories', name: 'ملك الحكايات', icon: '👑', desc: 'اقرأ 15 قصة' }, { id: 'quiz_master', name: 'بطل الأسئلة', icon: '🎯', desc: 'أجب على 10 أسئلة صحيحة' }, { id: 'star_collector', name: 'جامع النجوم', icon: '⭐', desc: 'اجمع 50 نجمة' }, { id: 'perfect', name: 'الكمال', icon: '💯', desc: 'احصل على 3/3 في أي قصة' }, { id: 'reader_streak', name: 'المثابر', icon: '🔥', desc: 'اقرأ 3 أيام متتالية' } ];
+    const earned = Progress?.data?.badges || [];
+    grid.innerHTML = allBadges.map(badge => { const isEarned = earned.includes(badge.id); return `<div class="badge-card ${isEarned ? 'earned' : 'locked'}"><div class="badge-icon">${isEarned ? badge.icon : '🔒'}</div><h4 class="badge-name">${badge.name}</h4><p class="badge-desc">${badge.desc}</p>${isEarned ? '<span class="badge-earned">✓ تم الحصول عليها</span>' : '<span class="badge-locked">مقفلة</span>'}</div>`; }).join('');
+    modal.classList.add('active'); document.body.classList.add('modal-open');
+}
+function closeBadges() { document.getElementById('badgesModal')?.classList.remove('active'); document.body.classList.remove('modal-open'); }
+
+function bindEvents() {
+    document.getElementById('menuToggle')?.addEventListener('click', toggleSidebar);
+    document.getElementById('themeToggle')?.addEventListener('click', toggleDarkMode);
+    document.getElementById('favShortcut')?.addEventListener('click', () => filterStories('favorites'));
+    document.getElementById('brandLink')?.addEventListener('click', (e) => { e.preventDefault(); resetFilters(); });
+    document.getElementById('searchInput')?.addEventListener('input', searchStories);
+    document.getElementById('parentBtn')?.addEventListener('click', () => { if (typeof ParentDashboard !== 'undefined') ParentDashboard.open(); });
+    
+    document.getElementById('randomBtn')?.addEventListener('click', readRandomStory);
+    document.getElementById('badgesBtn')?.addEventListener('click', openBadges);
+    
+    document.querySelectorAll('.filter-tab').forEach(tab => tab.addEventListener('click', () => filterStories(tab.dataset.filter)));
+    document.querySelectorAll('.sidebar-menu').forEach(menu => { menu.addEventListener('click', (e) => { const item = e.target.closest('.sidebar-item'); if (!item) return; if (item.dataset.filter) filterStories(item.dataset.filter); else if (item.dataset.category) selectCategory(item.dataset.category); }); });
+    document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => setView(btn.dataset.view)));
+    
+    document.getElementById('storiesGrid')?.addEventListener('click', (e) => {
+        const favBtn = e.target.closest('.story-fav'); if (favBtn) { e.stopPropagation(); e.preventDefault(); const id = parseInt(favBtn.dataset.favId); if (id) toggleFavorite(id); return; }
+        const card = e.target.closest('.story-card'); if (card) { const id = parseInt(card.dataset.storyId); if (id) openStory(id); }
+    });
+    
+    document.getElementById('closeModalBtn')?.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); closeStory(); });
+    document.getElementById('storyModal')?.addEventListener('click', (e) => { if (e.target.id === 'storyModal') closeStory(); });
+    
+    document.getElementById('speakBtn')?.addEventListener('click', toggleSpeech);
+    document.getElementById('speechSpeed')?.addEventListener('change', updateSpeechSpeed);
+    document.getElementById('favBtn')?.addEventListener('click', toggleFavoriteFromModal);
+    document.getElementById('startQuizBtn')?.addEventListener('click', () => { if (state.currentStory && typeof Quiz !== 'undefined') Quiz.start(state.currentStory); });
+    
+    document.getElementById('closeBadgesBtn')?.addEventListener('click', closeBadges);
+    document.getElementById('badgesModal')?.addEventListener('click', (e) => { if (e.target.id === 'badgesModal') closeBadges(); });
+    document.getElementById('overlay')?.addEventListener('click', closeSidebar);
+    
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (document.getElementById('storyModal')?.classList.contains('active')) closeStory();
+            else if (document.getElementById('quizModal')?.classList.contains('active')) Quiz.close();
+            else if (document.getElementById('quizResultModal')?.classList.contains('active')) Quiz.closeResult();
+            else if (document.getElementById('badgesModal')?.classList.contains('active')) closeBadges();
+            else if (document.getElementById('parentModal')?.classList.contains('active')) ParentDashboard.close();
+            else closeSidebar();
+        }
+        if (e.key === '/' && !e.target.matches('input, textarea, select')) { e.preventDefault(); document.getElementById('searchInput')?.focus(); }
+    });
+}
+
+function init() {
+    try {
+        loadState(); Progress.init(); Quiz.init(); ParentDashboard.init();
+        renderCategories(); renderStories(); updateCounts(); Progress.updateUI(); setView(state.currentView); bindEvents();
+        if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        console.log('✅ حكاياتي جاهز -', STORIES_DATA.length, 'قصة');
+        console.log('📚 التصنيفات:', Object.keys(CATEGORIES).length);
+        console.log('⭐ نظام النجوم:', typeof Progress !== 'undefined' ? '✅' : '❌');
+        console.log('❓ نظام الأسئلة:', typeof Quiz !== 'undefined' ? '✅' : '❌');
+        console.log('👨‍👩‍👧 لوحة ولي الأمر:', typeof ParentDashboard !== 'undefined' ? '✅' : '❌');
+    } catch (error) { console.error('❌ خطأ:', error); showToast('حدث خطأ في تحميل التطبيق', 'error'); }
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+    </script>
+</body>
+</html>
